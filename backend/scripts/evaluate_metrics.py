@@ -24,6 +24,7 @@ root::
     PYTHONPATH=backend python backend/scripts/evaluate_metrics.py docs/testing/pilot/anotace.csv
     PYTHONPATH=backend python backend/scripts/evaluate_metrics.py gold.csv \\
         --lang P01=en --lang P06=cs --rater-a a.csv --rater-b b.csv --json out.json
+    PYTHONPATH=backend python backend/scripts/evaluate_metrics.py --rater-a a.csv --rater-b b.csv
 
 Run it on the final set (ZF-19) once, after the split is fixed; the final part
 must not be used for tuning (§f).
@@ -137,27 +138,39 @@ def _tone(row: dict[str, str]) -> str:
 
 
 def load_gold(path: Path, languages: dict[str, str] | None = None) -> list[GoldBlock]:
-    """Resolved annotations with S1-S4 columns (H = hide, K = keep)."""
+    """Resolved annotations. S1-S4 columns (H = hide, K = keep) are read when present.
+
+    A file with no S1-S4 column at all (the final set, ZF-19) gets the hide decisions derived
+    from topic and tone, as the method requires; a file with only some of them is an error.
+    """
     languages = languages or {}
     with path.open(newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames is None:
             raise ValueError(f"{path} has no header")
-        columns = _setting_columns(list(reader.fieldnames))
+        header = list(reader.fieldnames)
+        derive = not any(name.startswith(key + "_") for name in header for key in SETTINGS)
+        columns = {} if derive else _setting_columns(header)
         blocks = []
         for row in reader:
-            marks = {key: row[column].strip() for key, column in columns.items()}
-            unknown = {mark for mark in marks.values() if mark not in {"H", "K"}}
-            if unknown:
-                raise ValueError(f"{row['block_id']}: setting marks must be H or K, got {sorted(unknown)}")
+            topic = TOPIC_TO_ID[row["téma"]]
+            tone = _tone(row)
+            if derive:
+                expected = {key: derived_hide(topic, tone, key) for key in SETTINGS}
+            else:
+                marks = {key: row[column].strip() for key, column in columns.items()}
+                unknown = {mark for mark in marks.values() if mark not in {"H", "K"}}
+                if unknown:
+                    raise ValueError(f"{row['block_id']}: setting marks must be H or K, got {sorted(unknown)}")
+                expected = {key: mark == "H" for key, mark in marks.items()}
             page_id = row["page_id"]
             blocks.append(GoldBlock(
                 page_id=page_id,
                 block_id=row["block_id"],
                 text=row["úryvek_pro_identifikaci"],
-                topic=TOPIC_TO_ID[row["téma"]],
-                tone=_tone(row),
-                expected={key: mark == "H" for key, mark in marks.items()},
+                topic=topic,
+                tone=tone,
+                expected=expected,
                 language=languages.get(page_id) or row.get(LANGUAGE_COLUMN) or UNKNOWN_LANGUAGE,
             ))
     return blocks
@@ -321,6 +334,22 @@ def _pct(value: float | None) -> str:
     return "–" if value is None else f"{100 * value:.1f} %"
 
 
+def _render_agreement(agreed: dict) -> list[str]:
+    lines = [
+        (
+            f"Rater agreement on {agreed['blocks']} shared blocks"
+            f" (only in A: {len(agreed['only_in_first'])}, only in B: {len(agreed['only_in_second'])}):"
+        ),
+        "",
+        "| Field | Agreement | Cohen's kappa |",
+        "|---|---:|---:|",
+    ]
+    for name, values in agreed["fields"].items():
+        kappa = "undefined (one class)" if values["kappa"] is None else f"{values['kappa']:.2f}"
+        lines.append(f"| {name} | {_pct(values['agreement'])} | {kappa} |")
+    return lines
+
+
 def render(report: dict, agreed: dict | None = None) -> str:
     lines = [
         (
@@ -358,19 +387,7 @@ def render(report: dict, agreed: dict | None = None) -> str:
         lines += ["", "S1-S4 marks that do not follow from topic and tone (check the annotation): "
                   + ", ".join(report["marks_not_matching_labels"])]
     if agreed is not None:
-        lines += [
-            "",
-            (
-                f"Rater agreement on {agreed['blocks']} shared blocks"
-                f" (only in A: {len(agreed['only_in_first'])}, only in B: {len(agreed['only_in_second'])}):"
-            ),
-            "",
-            "| Field | Agreement | Cohen's kappa |",
-            "|---|---:|---:|",
-        ]
-        for name, values in agreed["fields"].items():
-            kappa = "undefined (one class)" if values["kappa"] is None else f"{values['kappa']:.2f}"
-            lines.append(f"| {name} | {_pct(values['agreement'])} | {kappa} |")
+        lines += ["", *_render_agreement(agreed)]
     return "\n".join(lines)
 
 
@@ -411,7 +428,13 @@ def _evaluate_with_gemini(parser: argparse.ArgumentParser, blocks: list[GoldBloc
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("gold", type=Path, help="resolved annotation CSV with S1-S4 columns")
+    parser.add_argument(
+        "gold",
+        type=Path,
+        nargs="?",
+        help="resolved annotation CSV (S1-S4 columns optional, derived from topic and tone); "
+        "omit it with --rater-a/--rater-b to get the agreement only, before conflicts are resolved",
+    )
     parser.add_argument("--lang", action="append", default=[], help="page language, e.g. P01=en (repeat)")
     parser.add_argument("--rater-a", type=Path, help="first rater's CSV (block_id, téma, tón)")
     parser.add_argument("--rater-b", type=Path, help="second rater's CSV")
@@ -427,13 +450,18 @@ def main(argv: list[str] | None = None) -> None:
         languages = _languages(args.lang)
     except argparse.ArgumentTypeError as error:
         parser.error(str(error))
-    blocks = load_gold(args.gold, languages)
-    if args.provider == "gemini":
-        report = _evaluate_with_gemini(parser, blocks)
-    else:
-        report = evaluate(blocks)
+    if args.gold is None and args.rater_a is None:
+        parser.error("give a resolved CSV, or both --rater-a and --rater-b for the agreement only")
+    # Without a resolved CSV the classifier is not run at all (agreement before the conflicts are resolved).
+    report = None
+    if args.gold:
+        blocks = load_gold(args.gold, languages)
+        if args.provider == "gemini":
+            report = _evaluate_with_gemini(parser, blocks)
+        else:
+            report = evaluate(blocks)
     agreed = agreement(load_rater(args.rater_a), load_rater(args.rater_b)) if args.rater_a else None
-    print(render(report, agreed))
+    print(render(report, agreed) if report else "\n".join(_render_agreement(agreed)))
     if args.json:
         args.json.write_text(
             json.dumps({"report": report, "agreement": agreed}, ensure_ascii=False, indent=2) + "\n",

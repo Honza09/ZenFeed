@@ -127,6 +127,27 @@ def test_load_gold_checks_marks_and_reads_language(tmp_path: Path) -> None:
         load_gold(bad)
 
 
+def test_load_gold_derives_settings_when_s_columns_are_absent(tmp_path: Path) -> None:
+    # Resolved CSV of the final set (ZF-19): labels and language only, S1-S4 are derived.
+    header = "page_id,block_id,typ_bloku,locator,úryvek_pro_identifikaci,téma,tón_vyhrocený,jistota,poznámka,jazyk"
+    gold = tmp_path / "resolved.csv"
+    gold.write_text(
+        header + "\nF01,F01-B001,p,div,text,válka,neutrální,J,,cs"
+        "\nF01,F01-B002,p,div,text,jiné,toxický/vyhrocený,J,,cs\n",
+        encoding="utf-8",
+    )
+    war, toxic = load_gold(gold)
+    assert war.language == "cs" and war.expected == {"S1": True, "S2": False, "S3": False, "S4": False}
+    assert toxic.expected == {"S1": False, "S2": False, "S3": True, "S4": False}
+    assert evaluate([war, toxic], _predict({}))["marks_not_matching_labels"] == []
+    partial = tmp_path / "partial.csv"
+    partial.write_text(
+        header + ",S1_skrýt_válka+pol.konflikty\nF01,F01-B001,p,div,text,válka,neutrální,J,,cs,H\n", encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="expected one column for S2"):
+        load_gold(partial)
+
+
 def test_marks_that_contradict_labels_are_listed(tmp_path: Path) -> None:
     gold = tmp_path / "gold.csv"
     gold.write_text(HEADER + "\nX1,X1-B001,p,div,text,jiné,neutrální,J,H,K,K,K,\n", encoding="utf-8")
@@ -191,3 +212,19 @@ def test_cli_model_provider_needs_a_key(monkeypatch: pytest.MonkeyPatch) -> None
     monkeypatch.delenv("ZENFEED_ANALYZE_PROVIDER", raising=False)
     with pytest.raises(SystemExit):
         main([str(PILOT / "anotace.csv"), "--provider", "gemini"])
+
+
+def test_cli_agreement_only_does_not_need_a_resolved_csv(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    # Before the conflicts are resolved there is no gold file; the classifier must not run (ZF-19).
+    header = "page_id,block_id,typ_bloku,locator,úryvek_pro_identifikaci,téma,tón_vyhrocený,jistota,poznámka\n"
+    first, second = tmp_path / "a.csv", tmp_path / "b.csv"
+    first.write_text(header + "F1,F1-B001,p,d,t,válka,neutrální,J,\nF1,F1-B002,p,d,t,jiné,neutrální,J,\n", encoding="utf-8")
+    second.write_text(header + "F1,F1-B001,p,d,t,válka,neutrální,J,\nF1,F1-B002,p,d,t,násilí,neutrální,H,\n", encoding="utf-8")
+    out = tmp_path / "shoda.json"
+    main(["--rater-a", str(first), "--rater-b", str(second), "--json", str(out)])
+    printed = capsys.readouterr().out
+    assert printed.startswith("Rater agreement on 2 shared blocks") and "| topic | 50.0 % |" in printed
+    assert "Wilson" not in printed
+    assert json.loads(out.read_text(encoding="utf-8"))["report"] is None
+    with pytest.raises(SystemExit):
+        main([])

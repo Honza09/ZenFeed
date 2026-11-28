@@ -70,6 +70,22 @@ Aplikace návrhu na řádky: **0 nesouhlasí, 3 jsou nejasné** (P05-B005 a P05-
 
 Rozpor D Libuše vyřešila 4. 11. 2026 úpravou rozhodnutí D (statistiky úmrtí patří do `zprávy o úmrtí`), takže P04-B006 a P04-B012 zůstávají beze změny. Tón u P05-B004 Libuše 4. 11. 2026 přepsala na `neutrální`; žádné rozpory nezbývají. Návrhy změny anotace jsou jen pro lidské rozhodnutí; soubory pilotu jsem neupravoval.
 
+## 5a. Upřesnění po porovnání anotací finální sady (28. 11. 2026)
+
+Vznikla při řešení 22 rozporů mezi surovými anotacemi A a B (`docs/testing/finalni-sada/rozpory-A-B.csv`). Zapisují se sem, **ne** do jednotlivých štítků; surové soubory se po zámku nemění. Pravidla platí pro další anotace. Rozpory řešila Libuše 28. 11. 2026 po přečtení plných textů bloků.
+
+| Situace | Pravidlo | Příklady z finální sady |
+|---|---|---|
+| Summit, jednání nebo diplomatická událost | `politické konflikty` jen tehdy, když blok popisuje spor, napětí nebo hrozbu mezi aktéry (sankce, obvinění, roztržka). Neutrální průběh a výsledky bez sporu jsou `jiné`. | F04-B001, B002, B004, F13-B011 |
+| Komentáře pod článkem | Komentující nejsou političtí aktéři. Téma určuje, o čem komentář věcně je. Hádka mezi diskutujícími je otázka tónu (T3), ne tématu. `politické konflikty` jen když se komentář věcně týká sporu stran, vlád nebo států. | F05-B008, B011, B016, F06-B013 |
+| Válka a politický konflikt | `válka` jen při bojích, útocích, obětech, dodávkách zbraní, příměří nebo jejich přímých následcích. Varování, obvinění a hybridní incidenty bez bojů jsou `politické konflikty`. Zmínka o válce jako pozadí nestačí. | F06-B004, F16-B002 |
+| Násilí a právní nebo vojenský kontext | Blok, který popisuje samo násilí mimo ozbrojený konflikt (např. genocida), je `násilí`. Právní výklad rozsudku nebo jeho vymáhání bez popisu násilí je `politické konflikty` nebo `jiné`. Vojenská technika je `válka` jen při popsaném bojovém nasazení, jinak `jiné`. | F08-B002 (násilí), F08-B004 (politické konflikty), F14-B004 |
+| Příběh osoby nebo vztahy skupin bez sporu aktérů | `jiné`. | F13-B015, F16-B018 |
+| Tón titulků a perexů | Titulek je `toxický/vyhrocený` jen tehdy, když obsahuje idiom, přívlastek, nálepku osoby nebo dramatizaci nad rámec popisu události (T1, T2). Věcně popsaný čin je neutrální, i když je drastický nebo zdůrazňuje původce či oběti. **Návrh, potvrdit.** | F09-B014 (vyhrocený); F09-B005, B012, F14-B006 (neutrální); F13-B002 (vyhrocený, nálepka) |
+| Komentář volající po násilí | T1 (výzva k násilí), tedy `toxický/vyhrocený`. | F05-B019 |
+
+Hraniční bloky mají v `rozpory-A-B.csv` sloupec `jistota_návrhu`; většina byla označena nízkou a před schválením se ověřila v plném textu.
+
 ## 6. Co ještě zbývá
 
 - [x] rozhodnutí A až E potvrdila Libuše 4. 11. 2026

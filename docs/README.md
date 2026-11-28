@@ -62,6 +62,7 @@ ZenFeed/
 - [Product definition and MVP scope (v0.2)](mvp.md) — authoritative scope
 - [Backlog](backlog/README.md)
 - [Pilotní sada ZF-04: anotace a šablona měření](testing/pilot/README.md)
+- [Finální sada ZF-19: stránky, bloky, prázdné šablony anotací a postup hodnotitelů](testing/finalni-sada/README.md)
 - [Uživatelský dotazník: text a otázky formuláře (ZF-32)](testing/rozhovory/scenar.md)
 - [Výsledky dotazníku s uživateli (ZF-32)](testing/rozhovory/zprava.md)
 - [Návrh modelu, TTS, hostingu a stropu nákladů (ZF-25)](rozhodnuti-zf-25.md)

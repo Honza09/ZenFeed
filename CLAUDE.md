@@ -50,4 +50,4 @@ Only use pages whose terms of use allow reading and analysis (see `docs/testing/
 
 ## Annotation work
 
-Pilot annotations were proposed by Claude and confirmed by Libuše, so they are not independent. For ZF-27 and ZF-19 each annotator (Libuše, Claude) annotates separately, without reading the other's labels.
+Pilot annotations were proposed by Claude and confirmed by Libuše, so they are not independent. The ZF-19 final test set was annotated by two separate LLM agent sessions (raters A and B, Claude Sonnet 5.5), each blind to the other and to the classifier. Their provenance files, `zamek.md` (SHA-256 of the raw files) and the resolved files are in `docs/testing/finalni-sada/`. Agreement between A and B is agreement between two model runs, not between two humans; describe it that way. Do not edit the locked raw annotations. The final part is measured once and is not used for tuning (ZF-27 §f).
