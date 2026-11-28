@@ -1,0 +1,62 @@
+{
+  "report": null,
+  "agreement": {
+    "blocks": 215,
+    "only_in_first": [],
+    "only_in_second": [],
+    "fields": {
+      "topic": {
+        "agreement": 0.9302325581395349,
+        "kappa": 0.9066435084672165,
+        "classes": [
+          "jine",
+          "katastrofy",
+          "nasili",
+          "politicke_konflikty",
+          "umrti",
+          "valka"
+        ]
+      },
+      "tone": {
+        "agreement": 0.9674418604651163,
+        "kappa": 0.8115687992988605,
+        "classes": [
+          "neutralni",
+          "toxicky"
+        ]
+      },
+      "hide:S1": {
+        "agreement": 0.9488372093023256,
+        "kappa": 0.8940649496080628,
+        "classes": [
+          "False",
+          "True"
+        ]
+      },
+      "hide:S2": {
+        "agreement": 1.0,
+        "kappa": 1.0,
+        "classes": [
+          "False",
+          "True"
+        ]
+      },
+      "hide:S3": {
+        "agreement": 0.9674418604651163,
+        "kappa": 0.8115687992988605,
+        "classes": [
+          "False",
+          "True"
+        ]
+      },
+      "hide:S4": {
+        "agreement": 0.9767441860465116,
+        "kappa": 0.8590163934426226,
+        "classes": [
+          "False",
+          "True"
+        ]
+      }
+    }
+  }
+}

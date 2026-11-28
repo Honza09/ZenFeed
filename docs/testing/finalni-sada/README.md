@@ -139,6 +139,16 @@ Neřešeno: F06 zůstává „posledních 5 komentářů“, takže se bude dál
 
 Po anotaci A i B zůstaly dva bloky bez štítků, protože zmizely z živých stránek: **F06-B015** (komentář z 17:14) a **F14-B008** (karta „Mapa: O migraci…“ na úvodní straně Aktuálně.cz). Tým je vyřadil bez náhrady. Řádky jsou odstraněny z `bloky.csv`, obou šablon a obou surových anotací, které mají nyní stejných **215 řádků** se shodnými `block_id`. Změna je zapsána v `zmeny-seznamu-bloku.csv` (63 řádků). Hodnotitele A a B tvoří LLM agenti; popis je v souborech `anotace-*-surova.provenance.md`.
 
+## Výsledek: anotace, shoda, rozdělení a měření (28. 11. 2026)
+
+- **Hodnotitelé A a B** byli LLM agenti (Claude Sonnet 5.5) v samostatných relacích, každý bez přístupu k anotaci druhého a k výstupu klasifikátoru. Popis a seznam čtených souborů je v `anotace-A-surova.provenance.md` a `anotace-B-surova.provenance.md`. Shoda A × B je tedy shodou dvou běhů modelu, ne dvou lidí.
+- **Zámek:** `zamek.md` (otisky SHA-256 obou surových souborů, 215 bloků po vyřazení F06-B015 a F14-B008).
+- **Shoda před řešením rozporů** (`shoda.json`): téma 93,0 % (κ 0,91), tón 96,7 % (κ 0,81), skrytí S1–S4 94,9–100 % (κ 0,81–1,00). Rozporů bylo 22 (15 v tématu, 7 v tónu), viz `rozpory-A-B.csv`. Dohodnuté hodnoty schválila Libuše po přečtení plných textů; pravidla z toho jsou v `docs/kategorie-mvp.md` §5a.
+- **Rozdělení** (ZF-27, podle `stranky.csv`): `vyresena-ladeni.csv` (8 stránek, 93 bloků) a `vyresena-finalni.csv` (16 stránek, 122 bloků; cs 56, en 66 bloků, podle stránek 12 : 12).
+- **Měření finální části, jednou** (`vysledek-finale.json`, lexicon-2): 41 ze 64 případů správně (**64,1 %**, 95 % interval 51,8–74,7 %), cíl 80 % se nesplnil. Případy s cílem 2/24, bez cíle 39/40; úplnost 15,1 %, přesnost 92,9 %, 1 falešné skrytí. Podle jazyka cs 71,9 %, en 56,2 %.
+- **Omezení měření:** skript klasifikuje **identifikační úryvek** z CSV (nejvýš 72 znaků), ne celý blok na stránce (viz `backend/scripts/measure_lexicon.py` a `evaluate_metrics.py`). Číslo je proto základní hodnota pro tento vstup, ne výsledek rozšíření na živých stránkách. Úryvek je krátký a často jde o začátek komentáře nebo titulek, takže nízká úplnost je částečně dána vstupem. Měření celých bloků v rozšíření (end-to-end) zůstává otevřené.
+- Finální část se po tomto měření neladí (metodika §f). Případné druhé měření musí být výslovně označené jako druhé.
+
 ## Nesrovnalost v dokumentech
 
-`CLAUDE.md` uvádí hodnotitele „Libuše, Claude"; platí novější metodika (Libuše a Jakub). `CLAUDE.md` neupraveno.
+`CLAUDE.md` uváděl hodnotitele „Libuše, Claude"; upraveno 28. 11. 2026 podle skutečného průběhu (dva LLM agenti A a B, viz výše).
