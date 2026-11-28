@@ -1,0 +1,64 @@
+block_id,změna,důvod
+F01-B001,locator,locator vracel celý článek
+F02-B001,locator,"zúženo, bez drobečkové navigace, bočního panelu a sdílení"
+F03-B001,locator,zúženo na odstavce zprávy
+F06-B001,locator,zúženo z article#article
+F07-B001,locator,vnořená výzva k daru
+F08-B005,locator,vnořená výzva
+F18-B001,locator,vnořené doporučené články
+F20-B001,locator,locator není unikátní CSS
+F21-B001,locator,upřesnění
+F22-B001,locator,rozpor s popisem
+F23-B001,locator,výzva k daru
+F24-B003,locator,metadata na konci
+F10-B010,vyřazen,"odkazy na služby, ne články"
+F10-B011,vyřazen,"odkazy na služby, ne články"
+F10-B012,vyřazen,"odkazy na služby, ne články"
+F10-B013,vyřazen,"odkazy na služby, ne články"
+F11-B001,úryvek,úryvek neseděl s kartou
+F11-B004,vyřazen,propagační karty Global Voices
+F11-B014,vyřazen,propagační karty Global Voices
+F13-B017,vyřazen,zmizelo z výpisu
+F13-B018,vyřazen,zmizelo z výpisu
+F13-B019,vyřazen,zmizelo z výpisu
+F14-B005,vyřazen,zmizelo z výpisu
+F14-B007,vyřazen,zmizelo z výpisu
+F14-B013,vyřazen,zmizelo z výpisu
+F14-B014,vyřazen,zmizelo z výpisu
+F14-B015,vyřazen,zmizelo z výpisu
+F15-B009,vyřazen,zmizelo z výpisu
+F15-B010,vyřazen,zmizelo z výpisu
+F15-B011,vyřazen,zmizelo z výpisu
+F15-B012,vyřazen,zmizelo z výpisu
+F15-B013,vyřazen,zmizelo z výpisu
+F15-B014,vyřazen,zmizelo z výpisu
+F14-B001,úryvek,titulek se změnil
+F14-B002,úryvek,titulek se změnil
+F14-B003,úryvek,titulek se změnil
+F14-B004,úryvek,titulek se změnil
+F14-B011,úryvek,titulek se změnil
+F14-B008,úryvek,titulek se změnil
+F14-B009,úryvek,titulek se změnil
+F14-B010,úryvek,titulek se změnil
+F16-B001,locator,karta byla na stránce dvakrát
+F17-B004,vyřazen,"celé diskusní vlákno (20–29 tis. znaků), příliš hrubé"
+F06-B006,vyřazen,komentáře na stránce se obměnily
+F06-B007,vyřazen,komentáře na stránce se obměnily
+F06-B008,vyřazen,komentáře na stránce se obměnily
+F06-B009,vyřazen,komentáře na stránce se obměnily
+F06-B010,vyřazen,komentáře na stránce se obměnily
+F12-B018,vyřazen,karty vypadly z první dvacítky
+F12-B019,vyřazen,karty vypadly z první dvacítky
+F12-B020,vyřazen,karty vypadly z první dvacítky
+F06-B011,přidán,náhrada/doplnění
+F06-B012,přidán,náhrada/doplnění
+F06-B013,přidán,náhrada/doplnění
+F06-B014,přidán,náhrada/doplnění
+F06-B015,přidán,náhrada/doplnění
+F05-B024,přidán,náhrada/doplnění
+F12-B021,přidán,náhrada/doplnění
+F12-B022,přidán,náhrada/doplnění
+F12-B023,přidán,náhrada/doplnění
+F17-B011,vyřazen,"celé diskusní vlákno (20 tis. znaků), příliš hrubé; oprava: původně jsem omylem vyřadil B010 (1 133 znaků)"
+F06-B015,vyřazen,"komentář z 17:14 zmizel ze stránky; neposouzen ani A, ani B"
+F14-B008,vyřazen,"karta zmizela z úvodní strany; neposouzena ani A, ani B"

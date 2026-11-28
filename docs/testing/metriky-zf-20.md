@@ -28,8 +28,9 @@ Pro finální sadu:
 PYTHONPATH=backend python backend/scripts/evaluate_metrics.py finalni.csv --lang F01=cs --lang F02=en --rater-a hodnotitel-a.csv --rater-b hodnotitel-b.csv --json vysledek.json
 ```
 
-- **`finalni.csv`:** stejné sloupce jako `pilot/anotace.csv`, tedy anotace po vyřešení rozporů obou hodnotitelů včetně sloupců S1–S4 (H = skrýt, K = ponechat). Jazyk stránky jde zadat sloupcem `jazyk` (`cs`/`en`) nebo parametrem `--lang`, jinak se uvede „neuvedeno“.
+- **`finalni.csv`:** stejné sloupce jako `pilot/anotace.csv`, tedy anotace po vyřešení rozporů obou hodnotitelů. Sloupce S1–S4 (H = skrýt, K = ponechat) jsou volitelné: když v souboru není žádný, odvodí se z tématu a tónu (u finální sady ZF-19 se ručně nepíšou, viz [`finalni-sada/postup-hodnotitelu.md`](finalni-sada/postup-hodnotitelu.md)); když jsou jen některé, skript skončí chybou. Jazyk stránky jde zadat sloupcem `jazyk` (`cs`/`en`) nebo parametrem `--lang`, jinak se uvede „neuvedeno“.
 - **`hodnotitel-a.csv`, `hodnotitel-b.csv`:** samostatné anotace každého hodnotitele před sjednocením, se sloupci `block_id`, `téma`, `tón` (stejně jako `pilot/anotace-libuse.csv`).
+- **Jen shoda hodnotitelů:** bez prvního argumentu (`evaluate_metrics.py --rater-a a.csv --rater-b b.csv`) skript spočítá jen shodu a κ a klasifikátor nespouští. Tak se shoda spočítá před řešením rozporů, kdy ještě neexistuje `finalni.csv`.
 - **Finální část se vyhodnotí jednou** a podle výsledku se už nic neladí (§f). Jinak se výsledek musí označit jako ladění.
 
 ## Ukázka: pilot (ladicí sada), 19. 11. 2026
