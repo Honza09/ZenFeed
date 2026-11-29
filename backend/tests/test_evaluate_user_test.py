@@ -128,3 +128,20 @@ def test_cli(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert "median reduction 50.0 %" in output and "threshold met: yes" in output
     with pytest.raises(SystemExit):
         main([str(_record(tmp_path, []))])
+
+
+def test_czech_excel_export_is_read(tmp_path: Path) -> None:
+    path = tmp_path / "zaznam.csv"
+    header = HEADER.replace(",", ";")
+    row = _row("U01", 1, "A", "T1", "95.5").replace(",", ";").replace("95.5", "95,5")
+    empty = ";" * header.count(";")
+    path.write_text(f"{header}\r\n{row}\r\n{empty}\r\n", encoding="utf-8-sig", newline="")
+    tasks = load_tasks(path)
+    assert [(task.participant, task.seconds) for task in tasks] == [("U01", 95.5)]
+
+
+def test_missing_column_is_reported(tmp_path: Path) -> None:
+    path = tmp_path / "zaznam.csv"
+    path.write_text("ucastnik,poradi\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="missing columns: varianta"):
+        load_tasks(path)

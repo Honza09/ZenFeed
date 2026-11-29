@@ -8,7 +8,7 @@ Text pro moderátora. Kurzívou jsou pokyny pro moderátora, ostatní se čte ú
 >
 > Dostanete tři krátké úlohy na třech webových stránkách. U každé si uděláte přehled o stránce a pak mi odpovíte na čtyři otázky. Měřím čas, ale nespěchejte víc než obvykle, chceme vidět běžné čtení. Každá úloha má limit 10 minut.
 >
-> Nic nenahráváme, nefotíme obrazovku ani nezapisujeme vaše jméno. Zapisuju jen čas, jestli odpovědi sedí a krátké poznámky pod kódem, třeba U02. Výsledky použijeme jen v semestrálním projektu. Kdykoli můžete skončit bez udání důvodu. Souhlasíte?
+> Nic nenahráváme, nefotíme obrazovku ani nezapisujeme vaše jméno. Zapisuju jen čas, jestli odpovědi sedí a krátké poznámky pod kódem, třeba U02. Výsledky použijeme jen v semestrálním projektu. U jedné úlohy se text webové stránky pošle do služby Google Gemini a u jedné ho sami vložíte do AI chatu ChatGPT. Gemini používáme v placené verzi, ve které Google podle svých podmínek text nepoužívá ke zlepšování produktů, jen ho po omezenou dobu uchovává kvůli kontrole zneužití. ChatGPT text ke zlepšování svých služeb použít může. Do žádné z nich nepište nic o sobě. V okně rozšíření uvidíte, že jde o bezplatnou verzi; při tomhle testu to neplatí. Kdykoli můžete skončit bez udání důvodu. Souhlasíte?
 
 *Pokračovat jen po jasném „ano“. Do záznamu se souhlas nepíše, protože bez něj záznam nevznikne.*
 
@@ -16,7 +16,11 @@ Text pro moderátora. Kurzívou jsou pokyny pro moderátora, ostatní se čte ú
 
 ## 2. Ukázka (jen před první úlohou s variantou A, asi 3 minuty)
 
-*Na cvičné stránce, která není T1–T3, ukaž: ikonu ZenFeed, přepínače témat, Analyzovat, box „Skryto“ s tlačítkem Zobrazit, Zobrazit vše a Shrnout. Hlas zatím ne. Ukázka se do času nepočítá.*
+*Na cvičné stránce <http://127.0.0.1:8765/demo.html> (zprávy jsou smyšlené) ukaž: ikonu ZenFeed, přepínače témat, Analyzovat, box „Skryto“ s tlačítkem Zobrazit, Zobrazit vše a Shrnout. Hlas zatím ne. Ukázka se do času nepočítá. Řekni:*
+
+> Na téhle ukázce skrytí vychází. Na skutečných stránkách ZenFeed nemusí skrýt všechno.
+
+*Po ukázce všechny přepínače vypni.*
 
 ## 3. Úlohy
 
@@ -60,7 +64,7 @@ Jeden řádek na úlohu v kopii [`zaznam-uloh.csv`](zaznam-uloh.csv):
 
 ## 4. Dabing (ZF-34), po třetí úloze
 
-*Na stránce, kde měl účastník variantu A. Shrnutí už je v panelu. Ověř, že je jazyk shrnutí stejný jako jazyk stránky. Pokud čas dovolí, zopakuj to i na stránce v druhém jazyce (shrnutí v panelu přepneš na druhý jazyk a necháš vytvořit znovu).*
+*Na stránce, kde měl účastník variantu A. Panel se mezitím zavřel a shrnutí zmizelo: otevři stránku, v popupu klikni na Analyzovat a pak na Shrnout viditelný obsah (mimo čas). Ověř, že je jazyk shrnutí stejný jako jazyk stránky. Pokud čas dovolí, zopakuj to i na stránce v druhém jazyce (shrnutí v panelu přepneš na druhý jazyk a necháš vytvořit znovu).*
 
 > Shrnutí, které jste viděli, si můžete také poslechnout. Zkuste ho přehrát a v půlce zastavit. Čtení skončí, když panel rozšíření zavřete.
 
