@@ -1,10 +1,13 @@
 # Development Setup
 
+To install and use ZenFeed, follow the repository [`README.md`](../README.md), which also has troubleshooting and the commands that reproduce the results. This page adds notes for development.
+
 ## Prerequisites
 
 - Git.
 - Google Chrome or a compatible Chromium-based browser.
-- A Python version supported by the project.
+- Python 3.11 or newer.
+- Node.js 22 or newer, only for checks and tests.
 - An editor with JavaScript and Python support.
 - Claude Code, optionally, as a development assistant.
 

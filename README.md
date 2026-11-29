@@ -35,7 +35,18 @@ Details: [`docs/architecture.md`](docs/architecture.md), API: [`docs/API.md`](do
 
 ## Install
 
-You need Git, Python 3.11 or newer, and Google Chrome (or another Chromium browser, for example Brave or Edge). Node.js 22+ is needed only for the tests.
+The commands below were run from a clean clone on Linux (29 Nov 2026). **The macOS-specific and Windows PowerShell notes were not run in that check.** Loading the extension is a manual step.
+
+### Prerequisites
+
+| What | Version | Check it |
+|---|---|---|
+| Git | any recent | `git --version` |
+| Python | 3.11 or newer (tests run with 3.11 and 3.13) | `python3 --version` (Windows: `py --version`) |
+| Google Chrome, or another Chromium browser such as Brave or Edge | recent | `chrome://version` |
+| Node.js, only for the tests | 22 or newer | `node --version` |
+
+If `python3 --version` shows an older version, install a newer Python and use its command (for example `python3.12`) in step 2.
 
 ### 1. Get the code
 
@@ -44,35 +55,50 @@ git clone https://github.com/Honza09/ZenFeed.git
 cd ZenFeed
 ```
 
+You should now be in a folder that contains `extension/` and `backend/`. Run all later commands from here.
+
 ### 2. Start the backend
 
-Create and activate a virtual environment and install the dependencies:
+Create a virtual environment and install the dependencies.
+
+macOS and Linux:
 
 ```bash
 python3 -m venv .venv
-source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+source .venv/bin/activate
 pip install -r backend/requirements-dev.txt
 ```
 
-Start the server from the repository root and leave it running. The extension calls exactly this address and port:
+Windows PowerShell (not verified):
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r backend/requirements-dev.txt
+```
+
+Success: the prompt starts with `(.venv)` and `pip` ends with `Successfully installed …`.
+
+Start the server and leave this window open. The extension calls exactly this address and port:
 
 ```bash
 uvicorn app.main:app --app-dir backend
 ```
 
-Check it: <http://127.0.0.1:8000/health> shows `{"status":"ok","analyze_provider":"lexicon"}`.
+Success: the window shows `Uvicorn running on http://127.0.0.1:8000`, and <http://127.0.0.1:8000/health> in the browser shows `{"status":"ok","analyze_provider":"lexicon"}`.
 
-Hiding works without any key. **For summaries** you need a Gemini API key from the free tier, without a billing account ([`docs/rozhodnuti-zf-25.md`](docs/rozhodnuti-zf-25.md)):
+Hiding works without any key. **For summaries** you need a Gemini API key from the free tier, without a billing account ([`docs/rozhodnuti-zf-25.md`](docs/rozhodnuti-zf-25.md)). Create it at <https://aistudio.google.com/apikey>, then:
 
-1. Copy the example settings: `cp .env.example .env`.
-2. Put the key into `.env` as `ZENFEED_AI_API_KEY=...`. Never commit `.env`.
-3. Start the server with the settings:
+1. Stop the server (Ctrl+C).
+2. Copy the example settings: `cp .env.example .env`.
+3. Open `.env`, put the key after `ZENFEED_AI_API_KEY=` and save. Never commit `.env`.
+4. Start the server with the settings:
 
    ```bash
    uvicorn app.main:app --app-dir backend --env-file .env
    ```
 
-Without a key the popup says that the summary is not available. Everything else works.
+Success: after **Shrnout viditelný obsah** a summary appears. Without a key the popup says that the summary is not available; everything else works.
 
 ### 3. Load the extension
 
@@ -81,7 +107,20 @@ Without a key the popup says that the summary is not available. Everything else 
 3. Click **Load unpacked** and select the `extension/` folder of the repository.
 4. Optionally pin ZenFeed to the toolbar (puzzle icon → pin).
 
+Success: a card **ZenFeed 0.1.0** is listed without errors, and clicking the icon opens a popup with the heading **ZenFeed**.
+
 After a code change, click the reload arrow on the ZenFeed card and reload the page.
+
+## Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| `address already in use`, or `Port 8000 is in use; stop what runs there first.` | Another server is running. Close it with Ctrl+C in its window. If you cannot find it (macOS, Linux): `lsof -nP -iTCP:8000 -sTCP:LISTEN` shows its `PID`; if it is your own old Python server, `kill <PID>`. |
+| `command not found: uvicorn`, or `No module named …` | The virtual environment is not active. In this terminal run `source .venv/bin/activate` (Windows: `.venv\Scripts\Activate.ps1`) from the repository folder. |
+| Popup: „Server ZenFeed neběží.“ | Start the server (step 2) and keep its window open. Check `/health`. |
+| Popup: „Shrnutí teď není k dispozici“ | No key, the server was started without `--env-file .env`, or Gemini did not answer. Hiding keeps working. |
+| „V počítači není nainstalovaný český (anglický) hlas“ | Install the voice in the system. On macOS: System Settings → Accessibility → Spoken Content → System Voice → manage voices. Then restart the browser. |
+| A change does not show, or the popup behaves oddly after an update | Click the reload arrow on the ZenFeed card in `chrome://extensions`, then reload the page. |
 
 ## Use
 
@@ -97,7 +136,7 @@ Pages that ZenFeed cannot work on (`chrome://`, `about:`, the Chrome Web Store, 
 
 ## Checks and tests
 
-Run from the repository root with the virtual environment active. CI runs the same commands on every pull request.
+Run from the repository root with the virtual environment active.
 
 ```bash
 ruff check backend
@@ -107,23 +146,30 @@ node --test tests/extension/*.test.mjs
 node tests/extension/hider-browser.mjs
 ```
 
-The last command needs Google Chrome (set `CHROME_PATH` if it is elsewhere). The end-to-end regression drives the real extension in headless Brave, with the real backend and a fake Gemini, so no key is needed and nothing leaves the machine:
+CI runs these on every pull request, plus a JavaScript syntax check ([`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)). The last command needs Google Chrome (set `CHROME_PATH` if it is elsewhere).
 
-```bash
-bash tests/extension/run-e2e.sh
-```
+## Reproducing the results
 
-`bash tests/extension/run-demo.sh` starts the backend and an offline demo page for the final presentation ([`docs/demo/scenar.md`](docs/demo/scenar.md)). `MEASURE=3 bash tests/extension/run-e2e.sh` measures latency and summary compression instead ([`docs/testing/mereni-latence.md`](docs/testing/mereni-latence.md)). More in [`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md) and [`docs/TESTING.md`](docs/TESTING.md).
+| What | Command | Needs | Produces |
+|---|---|---|---|
+| End-to-end regression of the real extension | `bash tests/extension/run-e2e.sh` | bash, Node 22+, Brave (or `BROWSER_PATH=/path/to/browser`), installed CS and EN voices for playback, internet for the real pages in the default set; ports 8000, 8090, 8765 free | `PASS`/`FAIL` per page. Uses a fake Gemini, so no key is used |
+| Latency and summary compression | `MEASURE=3 MEASURE_OUT=latency.json bash tests/extension/run-e2e.sh` | the same | median and 95th percentile on screen, `latency.json`. With the fake Gemini the summary time and compression say nothing about the real model ([`docs/testing/mereni-latence.md`](docs/testing/mereni-latence.md)) |
+| Classifier metrics (example on the tuning pilot) | `PYTHONPATH=backend python backend/scripts/evaluate_metrics.py docs/testing/pilot/anotace.csv --lang P01=en --lang P02=en --lang P03=en --lang P04=en --lang P05=en --lang P06=cs` | Python only | a table of cases, precision and recall ([`docs/testing/metriky-zf-20.md`](docs/testing/metriky-zf-20.md)) |
+| User test evaluation | `PYTHONPATH=backend python backend/scripts/evaluate_user_test.py <filled-record.csv>` | a record from real participants (none exists yet) | median times and answer correctness |
+| Offline demo | `bash tests/extension/run-demo.sh` | `.venv` active; ports 8000, 8765 free | backend and <http://127.0.0.1:8765/demo.html> ([`docs/demo/scenar.md`](docs/demo/scenar.md)) |
+
+The **final part** of the test set was measured once and its stored result is [`vysledek-finale.json`](docs/testing/finalni-sada/vysledek-finale.json). Do not run the metrics on it again and do not tune on it. More in [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Known limitations
 
 The full list with remaining risks is in [`docs/zname-omezeni.md`](docs/zname-omezeni.md). The main ones:
 
-- **Classification is a word list, not a model.** On the annotated blocks it hides about 38 % of what it should (with about 87 % of its hides correct), so the 80 % target is not met yet ([`docs/testing/pilot/lexicon-2.md`](docs/testing/pilot/lexicon-2.md)). It does not understand negation, irony or context. Classification by Gemini is ready but off until the team decides ([`docs/klasifikace-modelem.md`](docs/klasifikace-modelem.md)).
+- **Classification is a word list, not a model, and the 80 % target is not met.** On the final part of the test set (16 pages, 122 blocks, 64 cases = page × setting) 41 cases were right (64.1 %, 95 % interval 51.8–74.7 %). Where something had to be hidden, only 2 of 24 cases were right. Of the blocks to hide it hid 15.1 % (recall); 92.9 % of its hides were correct (precision). The labels come from two separate LLM agent sessions, not two people, and the classifier saw only a short excerpt of each block, not the whole block on a page ([`docs/testing/finalni-sada/README.md`](docs/testing/finalni-sada/README.md)). It does not understand negation, irony or context. Classification by Gemini is ready but off until the team decides ([`docs/klasifikace-modelem.md`](docs/klasifikace-modelem.md)).
 - **The summary goes to Google.** The visible text is sent to the Gemini free tier, which may use it to improve Google's products. The summary can contain mistakes and is not checked for content.
 - **The backend runs only locally** on `127.0.0.1:8000`. Another address needs a change in the extension.
 - Only content that is already loaded is analyzed, not iframes or shadow DOM. Large wrapper blocks and table cells are never hidden. After a reload the page shows everything again.
 - The voice depends on the system's installed voices. It is a generic voice, not a named character.
+- No test with real users has been done yet.
 
 ## Contributing
 
