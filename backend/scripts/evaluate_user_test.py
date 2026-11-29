@@ -8,6 +8,10 @@ failure: it ranks after every finished task, and when the median falls on it
 the median is "unfinished" and the threshold is not met. Variant C (a plain
 AI chat summary) is compared with A separately, without a threshold.
 
+The record may use commas or semicolons as the separator, with or without a
+byte order mark, and a decimal comma in ``cas_s``, which is what Excel with
+Czech settings saves as "CSV UTF-8".
+
 Usage from the repository root::
 
     PYTHONPATH=backend python backend/scripts/evaluate_user_test.py zaznam-uloh.csv
@@ -27,6 +31,10 @@ VARIANTS = ("A", "B", "C")
 ANSWER_COLUMNS = ("tema", "info1", "info2", "zaver")
 UNWANTED = ("ne", "zminka", "cetl")
 UNFINISHED = math.inf
+COLUMNS = (
+    "ucastnik", "poradi", "varianta", "stranka", "jazyk", "cas_s", "dokonceno",
+    *ANSWER_COLUMNS, "nechteny_obsah",
+)
 
 
 @dataclass
@@ -53,8 +61,16 @@ def _int_flag(value: str, column: str, row_number: int) -> int:
 
 def load_tasks(path: Path) -> list[Task]:
     tasks = []
-    with path.open(newline="", encoding="utf-8") as handle:
-        for row_number, row in enumerate(csv.DictReader(handle), start=2):
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        header = handle.readline()
+        handle.seek(0)
+        reader = csv.DictReader(handle, delimiter=";" if ";" in header else ",")
+        missing = [column for column in COLUMNS if column not in (reader.fieldnames or [])]
+        if missing:
+            raise ValueError(f"missing columns: {', '.join(missing)}")
+        for row_number, row in enumerate(reader, start=2):
+            if not any((value or "").strip() for value in row.values() if isinstance(value, str)):
+                continue  # Excel may save empty rows as separators only
             variant = row["varianta"].strip().upper()
             if variant not in VARIANTS:
                 raise ValueError(f"row {row_number}: variant must be A, B or C, got {row['varianta']!r}")
@@ -63,7 +79,7 @@ def load_tasks(path: Path) -> list[Task]:
                 raise ValueError(f"row {row_number}: dokonceno must be ano or ne")
             if finished == "ano":
                 try:
-                    seconds = float(row["cas_s"])
+                    seconds = float(row["cas_s"].replace(",", "."))
                 except ValueError as error:
                     raise ValueError(f"row {row_number}: a finished task needs cas_s in seconds") from error
                 if not seconds > 0:
