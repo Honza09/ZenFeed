@@ -1086,6 +1086,10 @@ const browser = spawn(process.env.BROWSER_PATH || DEFAULT_BROWSER[process.platfo
   `--remote-debugging-port=${PORT}`,
   "--headless=new",
   "--no-first-run",
+  // Keep the test browser away from the OS keychain (macOS asks for
+  // "Chromium Safe Storage" otherwise) and from any saved passwords.
+  "--use-mock-keychain",
+  "--password-store=basic",
   "--enable-unsafe-extension-debugging",
   `--load-extension=${extensionDir}`,
   `--disable-extensions-except=${extensionDir}`,

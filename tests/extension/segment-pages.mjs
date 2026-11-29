@@ -145,7 +145,9 @@ function printReport(url, report) {
 const profile = mkdtempSync(join(tmpdir(), "zenfeed-chrome-"));
 const chrome = spawn(process.env.CHROME_PATH || DEFAULT_CHROME[process.platform], [
   "--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-  "--no-first-run", "--no-default-browser-check", "--window-size=1366,900", "about:blank",
+  "--no-first-run", "--no-default-browser-check",
+  "--use-mock-keychain", "--password-store=basic", // no OS keychain access
+  "--window-size=1366,900", "about:blank",
 ], { stdio: "ignore" });
 
 let exitCode = 0;
