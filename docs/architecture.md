@@ -4,6 +4,8 @@ ZenFeed is a Chrome extension (Manifest V3, vanilla JavaScript, no build step) a
 
 Scope is in [`mvp.md`](mvp.md), the endpoint contract in [`API.md`](API.md), and the model, voice and hosting choice in [`rozhodnuti-zf-25.md`](rozhodnuti-zf-25.md). This document was rewritten for ZF-02.
 
+A diagram of the data flow is in the repository [`README.md`](../README.md#how-it-works).
+
 ## Components
 
 ### Extension (`extension/`)
@@ -16,6 +18,9 @@ Nothing runs on a page until the user clicks the ZenFeed icon. The manifest asks
 | `popup/preferences.js` | Hide switches in `chrome.storage.local` ([`popup.md`](popup.md)) |
 | `popup/bootstrap.js` | Injects the content scripts into the active tab after the click, runs extraction, passes results back |
 | `popup/analyze-client.js` | Calls `/v1/analyze` with at most 100 blocks per request |
+| `popup/summary-client.js` | Builds the `/v1/summarize` request from the visible blocks and checks the answer ([`summary-panel.md`](summary-panel.md)) |
+| `popup/voice.js` | Reads the summary with a local voice ([`voice-player.md`](voice-player.md)) |
+| `popup/custom-select.js` | Styled dropdown over the native language select |
 | `popup/page-quality.js` | Edge states: little text, a single block, nothing relevant left ([`edge-states.md`](edge-states.md)) |
 | `content/segmenter.js` | Divides the page into blocks with IDs `zf-0`, `zf-1`, … ([`segmentation.md`](segmentation.md)) |
 | `content/block-registry.js` | Keeps the blocks of the current extraction and matches results to them by ID ([`block-mapping.md`](block-mapping.md)) |
@@ -33,6 +38,8 @@ The popup also holds the summary panel ([`summary-panel.md`](summary-panel.md), 
 | `middleware.py` | Rejects bodies larger than 1 MiB |
 | `config.py` | Settings from the environment, including the optional AI key |
 | `services/analyze.py`, `services/classify.py` | Classification; by default the local lexicon `lexicon-2` ([`testing/pilot/lexicon-2.md`](testing/pilot/lexicon-2.md)) |
+| `services/summarize.py` | Builds the summary prompt and checks the answer ([`summarize.md`](summarize.md)) |
+| `services/gemini.py` | Gemini client for the summary and the optional classification |
 | `services/model_classify.py` | Optional classification by Gemini with the lexicon as fallback, off by default ([`klasifikace-modelem.md`](klasifikace-modelem.md)) |
 
 `/v1/summarize` (ZF-15) calls Gemini through `services/gemini.py`, behind `services/summarize.py`, so the route does not depend on the provider ([`summarize.md`](summarize.md)). Gemini is used for `/v1/analyze` only when the team sets `ZENFEED_ANALYZE_PROVIDER=gemini`; by default classification stays on the local lexicon (`lexicon-2`). The backend keeps no state between requests and stores no page content.
@@ -66,8 +73,8 @@ The extension reads the summary with `speechSynthesis` in Chrome. There is no TT
 | Data | Where to | When |
 |---|---|---|
 | Text, kind and heading of the page blocks, the switches | Local backend (127.0.0.1) | After the user clicks Analyze |
-| Text of the visible blocks, switches, omitted topics, language | Local backend, then Gemini | After the user asks for a summary (planned) |
-| Block text for classification | Gemini | When the Gemini integration exists (planned); otherwise classification stays local |
+| Text of the visible blocks, switches, omitted topics, language | Local backend, then Gemini | After the user asks for a summary |
+| Block text for classification | Local backend, then Gemini | Only after Analyze with `ZENFEED_ANALYZE_PROVIDER=gemini` (off by default); otherwise classification stays local |
 
 Never sent: the page URL, cookies, login data, form fields, editable text, hidden blocks for the summary. The popup tells the user before analyzing which data is sent. ZF-29 audits this.
 

@@ -56,7 +56,7 @@ Request:
 }
 ```
 
-- `blocks`: 1 to 100 items, classified in batches of 20. The extension sends a longer page as several requests of at most 100 blocks; splitting into smaller batches for a hosted model is the backend's job. `id` matches `[A-Za-z0-9_-]+` and is unique in the request. `text` is 1 to 8000 characters after trimming; blank text is rejected. `kind` is `article`, `section`, `comment`, `post`, or `other`.
+- `blocks`: 1 to 100 items, classified in batches of 20. The extension sends a longer page as several requests of at most 100 blocks; splitting into smaller batches for a hosted model is the backend's job. `id` matches `[A-Za-z0-9_-]+`, has at most 64 characters and is unique in the request. `title` is optional, at most 300 characters. A missing `kind` means `other`. `text` is 1 to 8000 characters after trimming; blank text is rejected. `kind` is `article`, `section`, `comment`, `post`, or `other`.
 - `preferences`: a fixed object. Keys are `valka`, `politicke_konflikty`, `umrti`, `katastrofy`, `nasili`, and `toxicky`. A missing key means `false`. Values are JSON booleans (`true` / `false` only). Any other key, including `jine`, is a 422. `jine` is the leftover topic, not a hide switch.
 - The whole body must be at most 1 MiB.
 
@@ -86,6 +86,8 @@ If the classifier builds a result that does not match this schema, it is replace
 `toxicity_score` is 0 for a neutral tone and the tone score otherwise. `confidence` is the topic score. Both are 0 to 1. `recommended_action` is `hide` only when a selected preference matches and the score is at least 0.7. A weaker match is `review`. Otherwise the action is `show`. A factual report about war can be hidden for the topic while its tone stays `neutralni`.
 
 `model_version` names the classifier that produced the response: `lexicon-2` by default. With the model switched on (off by default, [`klasifikace-modelem.md`](klasifikace-modelem.md)) it is `gemini/<model>`. When the model fails, hits its limit or runs out of time, the whole request falls back to the local lexicon and `model_version` is `lexicon-2`. Blocks the model leaves unanswered or answers wrongly get the lexicon result, and `model_version` is then `gemini/<model>+lexicon-2`. The hide decision and the 0.7 threshold are the same for both classifiers. `/v1/analyze` therefore has no `429` or `503`.
+
+The generated OpenAPI page (`/docs`) does not describe the error answers correctly (it shows the default 422 shape and omits the other statuses). This document is the contract.
 
 ## Errors
 
