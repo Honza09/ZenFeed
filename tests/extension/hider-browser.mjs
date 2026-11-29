@@ -332,7 +332,8 @@ async function runFixture(cdp, fixture, fixtureScenario) {
 const profile = mkdtempSync(join(tmpdir(), "zenfeed-hider-"));
 const chrome = spawn(process.env.CHROME_PATH || DEFAULT_CHROME[process.platform], [
   "--headless=new", `--remote-debugging-port=${PORT}`, `--user-data-dir=${profile}`,
-  "--no-first-run", "--allow-file-access-from-files", "about:blank",
+  "--no-first-run", "--use-mock-keychain", "--password-store=basic", // no OS keychain access
+  "--allow-file-access-from-files", "about:blank",
 ], { stdio: "ignore" });
 
 let failed = 0;

@@ -16,6 +16,10 @@ Skript spustí falešný Gemini (port 8090), backend s testovacím klíčem nasm
 
 V CI to neběží: potřebuje Brave s načteným rozšířením a přístup na internet k pilotním stránkám.
 
+Místo Brave jde použít Chrome for Testing (běžný Google Chrome od verze 137 parametr `--load-extension` ignoruje): `BROWSER_PATH="<cesta k Google Chrome for Testing>" PYTHON=.venv/bin/python bash tests/extension/run-e2e.sh`. Rozdíl je jen u Chrome Web Store (viz výsledky 29. 11. 2026).
+
+**Izolace testovacího prohlížeče:** `popup-e2e.mjs`, `hider-browser.mjs` i `segment-pages.mjs` spouští prohlížeč s novým dočasným profilem (`--user-data-dir` v systémové složce pro dočasné soubory), takže nevidí cookies, hesla ani historii běžného prohlížeče. Od 29. 11. 2026 navíc s `--use-mock-keychain` a `--password-store=basic`: prohlížeč nesahá na systémový Svazek klíčů (na macOS se jinak při spuštění ptá na přístup k položce „Chromium Safe Storage“) ani na uložená hesla. `ZENFEED_PROFILE` v `popup-e2e.mjs` profil přepíše; nastavte ho jen na prázdnou složku, nikdy na profil běžného prohlížeče.
+
 ## Co se na každé stránce děje
 
 1. Otevře se popup a ověří se, že v kartě ještě **není content script** (nic se nepřečetlo před kliknutím).
@@ -86,6 +90,37 @@ Ostatní automatické kontroly ve stejný den: `ruff` OK, `pytest backend` 88 pr
 - **Co přibylo oproti 14. 11.:** kontrola přehrávání v `popup-e2e.mjs` (co jde do `speak()` je text shrnutí; stav po Pozastavit a Zastavit), [`audit-soukromi.md`](audit-soukromi.md), oprava B-003 (upozornění na Google Gemini v popupu, `privacy.md`) a B-004 (klíč ve výpisu `GeminiClient`). Stav a ověření chyb jsou v [`evidence-chyb.md`](evidence-chyb.md).
 - **Jen v cloudu, ne na Macu:** ruff, `pytest backend` (89 passed), `node --test` (98 z 98) a `hider-browser.mjs` prošly na kopii repozitáře (17. 11. 2026).
 - **Stále neověřeno:** skutečný model Gemini (běh s klíčem se nedělal), kvalita a poslechová kvalita hlasu, Windows a Linux.
+
+## Regrese pro ZF-21 (29. 11. 2026)
+
+Běh na `main` po všech změnách od ZF-18, tedy včetně `lexicon-2`, volitelné klasifikace modelem (PR #96, ve výchozím stavu vypnutá, takže běžel slovník), úpravy rozvržení skrytého bloku a demo stránky. Commit `f131d56` a změna parametrů prohlížeče z této větve. Spustil Claude.
+
+`BROWSER_PATH=<Chrome for Testing> PYTHON=.venv/bin/python bash tests/extension/run-e2e.sh`, headless Chrome for Testing 159.0.8154.6 na macOS, Node 23.7, rozšíření načtené rozbalené, skutečný backend, falešný Gemini. **18 z 19 stránek PASS**, log backendu bez textu stránky a klíče. Kód 1 kvůli Chrome Web Store (níže).
+
+| Stránka | Výsledek analýzy | Shrnutí: bloků poslaných / skrytý text v požadavku | Verdikt |
+|---|---|---|---|
+| `hider.html`, `hider-csp.html` | skryto 3 z 11, 1 nejistý | 8 / 0 | PASS |
+| `segmentation.html` | 0 z 8, 1 nejistý | 8 / 0 | PASS |
+| `single-block.html` | jeden blok, Přesto skrýt | 1 / 0 | PASS |
+| `mostly-war.html` | skryto 3 z 4, 1 nejistý | 1 / 0 | PASS |
+| `long-block.html` | 0 z 2 | 2 / 0 | PASS |
+| `html-title.html` | jeden blok, neodpovídá | 1 / 0 | PASS |
+| `no-title.html`, `editable.html`, `empty.html` | málo textu / žádný obsah, nic neposláno | – | PASS |
+| `demo.html` | skryto 6 z 13 | 7 / 0 | PASS |
+| P01 OWID war-and-peace | skryto 20 z 41, 3 nejisté, 2 nešlo bezpečně | 18 / 0 | PASS |
+| P02 EA Forum | 0 z 51 | 51 / 0 | PASS |
+| P03 NASA news | skryto 2 z 26 | 23 / 0 | PASS |
+| P05 Wikipedia Talk | skryto 8 z 49, 8 nejistých, 3 nešlo bezpečně | 38 / 0 | PASS |
+| P06 horydoly.cz | 0 z 53 | 53 / 0 | PASS |
+| cs.wikipedia Globální oteplování | skryto 25 z 400, 9 nejistých, 3 nešlo bezpečně | 43 / 0 | PASS |
+| `chrome://version/` | „nemá přístup“ | – | PASS |
+| Chrome Web Store | stránka přístupná, 0 z 10 | 10 / 0 | FAIL, viz níže |
+
+- **Chrome Web Store není chyba rozšíření.** V Brave je obchod pro rozšíření nepřístupný (14. 11. PASS), v Chrome for Testing se místo něj načte stránka souhlasu Google („Než budete pokračovat“) z `consent.google.com`, na kterou rozšíření přístup má. Kontrola „restricted page did not show an error“ je proto v tomto prohlížeči nepoužitelná. Vratnost, round trip a soukromí na té stránce prošly.
+- **První běh selhal na prvních dvou stránkách** („nemá přístup“) a privacy note neukázal poskytovatele. Příčina byla v testovacím prostředí: Chrome for Testing čekal při spuštění na dialog Svazku klíčů. Po přidání `--use-mock-keychain` a `--password-store=basic` (výše) prošly obě stránky v každém běhu (hider.html 4× po sobě PASS, celý běh 18 z 19).
+- Čísla skrytí se proti 14. 11. liší, protože běží `lexicon-2` místo `lexicon-1` a živé stránky se mění (P01 74 → 41 bloků). Přesnost klasifikace tento běh nehodnotí.
+
+Ostatní kontroly ve stejný den na Macu: `ruff check backend` OK, `pytest backend` 206 passed, kontrola manifestu OK, `node --test tests/extension/*.test.mjs` 107 z 107, `hider-browser.mjs` v Chrome for Testing „all checks passed“ (spuštěný prohlížeč měl ověřeně dočasný profil, `--use-mock-keychain` a `--password-store=basic`).
 
 ## Co tento běh nepokrývá (ručně, nebo později)
 
