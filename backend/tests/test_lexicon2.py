@@ -47,6 +47,11 @@ def test_model_version() -> None:
         ("Region zasáhlo dlouhé sucho a hrozí hladomor.", "katastrofy"),
         ("Famine is spreading in the north after the harvest failed.", "katastrofy"),
         ("Lavina zasypala skupinu turistů.", "katastrofy"),
+        (
+            "Coastal cities could face catastrophic flooding within decades "
+            "as ice sheets collapse and sea levels rise.",
+            "katastrofy",
+        ),
         # politické konflikty
         ("The government lost a no-confidence vote on Tuesday.", "politicke_konflikty"),
         ("The country expelled the ambassador after the row.", "politicke_konflikty"),
@@ -106,7 +111,17 @@ def test_weak_war_cue_does_not_take_over_a_strong_topic() -> None:
         {"umrti": True},
     )
     assert only_deaths.recommended_action == "show"
+    # Bare "war" + deaths must also hide as válka (not stay review at 0.5).
+    assert _classify(
+        "Researchers estimated that more than forty thousand civilians died "
+        "during the conflict last year, according to a new mortality study "
+        "of the war zone."
+    ) == ("valka", "hide")
     # Other strong topics are not taken over by a weak war cue.
     assert _classify("Military police said a gunman shot dead two people.") == ("nasili", "hide")
     # A real war word keeps the war priority (docs/kategorie-mvp.md).
     assert _classify("The death toll from the airstrike rose to twelve.") == ("valka", "hide")
+    # One bare "war" without deaths stays a mention (review), not hide.
+    assert _classify(
+        "The bakery reopened; business was slow during the years of war."
+    ) == ("valka", "review")

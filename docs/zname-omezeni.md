@@ -54,9 +54,9 @@ Souhrn známých omezení a zbytkových rizik na jednom místě. U každého bod
 ## Měření a hodnocení
 
 - Pilotní anotace navrhl Claude a potvrdila Libuše, takže nejsou nezávislé. Rozšířená sada R01–R12 byla při ladění `lexicon-2` měřena opakovaně, a proto je pro finální hodnocení „viděná“. Zdroj: [`testing/pilot/lexicon-2.md`](testing/pilot/lexicon-2.md), `CLAUDE.md`.
-- Finální sadu (24 stránek, 215 bloků) anotovaly dvě relace LLM agentů. Jejich shoda je shoda dvou běhů modelu, ne dvou lidí. U ladicí části chybí záznam výsledku po stránkách. Zdroj: [`testing/finalni-sada/README.md`](testing/finalni-sada/README.md), [`backlog/28-zf-19.md`](backlog/28-zf-19.md).
+- Finální sadu (24 stránek, 215 bloků) anotovaly dvě relace LLM agentů. Jejich shoda je shoda dvou běhů modelu, ne dvou lidí. U ladicí části chybí záznam výsledku po stránkách. Finální část jednou změřena: respektování preferencí **64,1 %** (cíl 80 % nesplněn). Zdroj: [`testing/finalni-sada/README.md`](testing/finalni-sada/README.md), [`backlog/28-zf-19.md`](backlog/28-zf-19.md), závěr v [`testing/zaverecne-vyhodnoceni.md`](testing/zaverecne-vyhodnoceni.md).
 - Latence je změřená jen lokálně, s falešným Gemini a v headless prohlížeči. Čas do shrnutí se skutečným modelem, začátek skutečného audia a semantic similarity změřené nejsou. Zdroj: [`testing/mereni-latence.md`](testing/mereni-latence.md).
-- Test s uživateli (ZF-33) a evaluace dabingu (ZF-34) zatím neproběhly. Přínos pro uživatele (zkrácení času k přehledu aspoň o 20 %) tedy není ověřený. Zdroj: [`testing/test-uzivatelu/README.md`](testing/test-uzivatelu/README.md).
+- Test s uživateli (ZF-33) a evaluace dabingu (ZF-34) zatím neproběhly. Přínos pro uživatele (zkrácení času k přehledu aspoň o 20 %) tedy není ověřený. Zdroj: [`testing/test-uzivatelu/README.md`](testing/test-uzivatelu/README.md). Záznam EDGE smoke a lexicon oprav: [`testing/do-opravy-pred-odevzdanim.md`](testing/do-opravy-pred-odevzdanim.md).
 
 ## Zbytková rizika
 
