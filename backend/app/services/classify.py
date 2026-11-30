@@ -136,7 +136,7 @@ _TOPICS: dict[TopicId, _Cues] = {
     "katastrofy": _Cues(
         strong=_patterns(
             r"\bearthquake",
-            r"\bfloods?\b",
+            r"\bflood(?:s|ing)?\b",
             r"\bwildfire",
             r"\btsunami",
             r"\bhurricane",
@@ -300,18 +300,10 @@ def _topic(text: str) -> tuple[TopicId, float]:
     bare_war = _hits(text, _BARE_WAR)
     if bare_war and scored["valka"] < HIDE_MIN_CONFIDENCE:
         scored["valka"] = 0.8 if bare_war >= 2 else 0.5
-    # Válka has priority even when the only cue is one "war"/"wars". That
-    # mention is below the hide threshold, so the block stays visible
-    # (review) instead of being taken over by a stronger cue such as "death".
-    war_named = bare_war > 0 or _hits(text, _TOPICS["valka"].strong) > 0
-    if scored["valka"] > 0 and war_named:
-        return "valka", scored["valka"]
-    # The weak war cues of lexicon-2 (conflict, military, soldiers, …) alone
-    # do not take over another topic. Deaths in a conflict are war deaths
-    # (docs/kategorie-mvp.md: cause before consequence), so a strong death
-    # cue next to a weak war cue makes a war block as sure as the death cue:
-    # hidden when war is selected, not when only death news is. Violence and
-    # catastrophes come before death in the priority, so they keep their block.
+    # Deaths tied to a war cue (weak "conflict", bare "war", …) are war deaths
+    # (docs/kategorie-mvp.md: cause before consequence). Boost before the
+    # single-"war" early return, otherwise "war zone" + deaths stays review.
+    # Violence and catastrophes keep priority over death.
     if (
         scored["valka"] > 0
         and scored["umrti"] >= HIDE_MIN_CONFIDENCE
@@ -319,6 +311,11 @@ def _topic(text: str) -> tuple[TopicId, float]:
         and scored["katastrofy"] < HIDE_MIN_CONFIDENCE
     ):
         return "valka", scored["umrti"]
+    # One "war"/"wars" alone is a mention: stay on válka below the hide
+    # threshold (review) instead of letting another strong topic take over.
+    war_named = bare_war > 0 or _hits(text, _TOPICS["valka"].strong) > 0
+    if scored["valka"] > 0 and war_named:
+        return "valka", scored["valka"]
     for topic in _TOPIC_PRIORITY:
         if scored[topic] >= HIDE_MIN_CONFIDENCE:
             return topic, scored[topic]

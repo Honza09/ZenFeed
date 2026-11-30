@@ -50,13 +50,15 @@ def test_one_bare_war_does_not_hide_the_block() -> None:
 
 
 def test_one_war_mention_stays_war_even_when_deaths_are_named() -> None:
+    # War + deaths is classified as válka (boosted confidence). With only
+    # „úmrtí“ selected it must still not hide — the topic switch is war.
     result = _analyze(
         "The Pentagon raises the U.S. military death toll in the Iran war.",
         {"umrti": True},
     )
 
     assert result["topic"] == "valka"
-    assert result["confidence"] == 0.5
+    assert result["confidence"] == 0.92
     assert result["recommended_action"] == "show"
 
 

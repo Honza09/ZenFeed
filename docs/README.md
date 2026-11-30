@@ -4,11 +4,11 @@
 
 ZenFeed is a Chrome extension (Manifest V3) with a FastAPI backend. It divides a page into blocks, hides the blocks whose topic or tone the user chose not to read (the page text is never changed, and everything can be shown again), and writes a summary of the visible blocks that can be played in a synthetic voice. Install and use: the repository [`README.md`](../README.md).
 
-## Current state (29 Nov 2026)
+## Current state (30 Nov 2026)
 
 - **Implemented:** segmentation, the popup with preferences, classification by the local lexicon `lexicon-2` on `/v1/analyze`, reversible hiding, edge states, the summary over `/v1/summarize` (Gemini free tier, needs a key), the voice player with the synthetic-voice label, the end-to-end regression and the latency measurement.
-- **Measured:** the 24-page test set is built and annotated by two separate LLM agent sessions (ZF-19; a per-page record for the tuning part is missing). Its final part was measured once: 41 of 64 cases right (64.1 %), below the 80 % target.
-- **Not done yet:** the rest of the metrics (ZF-20: real-model latency, audio start, semantic similarity), user tests with real people (ZF-33), the voice evaluation (ZF-34) and the final evaluation (ZF-35). See [`zname-omezeni.md`](zname-omezeni.md).
+- **Measured:** the 24-page test set is built and annotated by two separate LLM agent sessions (ZF-19; a per-page record for the tuning part is missing). Its final part was measured once: 41 of 64 cases right (64.1 %), below the 80 % target. Final evaluation write-up: [`testing/zaverecne-vyhodnoceni.md`](testing/zaverecne-vyhodnoceni.md) (ZF-35).
+- **Not done yet:** the rest of the metrics (ZF-20: real-model latency, audio start, semantic similarity), user tests with real people (ZF-33) and the voice evaluation (ZF-34). See [`zname-omezeni.md`](zname-omezeni.md).
 
 ## Technology Stack
 
