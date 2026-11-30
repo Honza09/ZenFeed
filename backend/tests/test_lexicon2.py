@@ -48,8 +48,10 @@ def test_model_version() -> None:
         ("Famine is spreading in the north after the harvest failed.", "katastrofy"),
         ("Lavina zasypala skupinu turistů.", "katastrofy"),
         (
-            "Coastal cities could face catastrophic flooding within decades "
-            "as ice sheets collapse and sea levels rise.",
+            (
+                "Coastal cities could face catastrophic flooding within decades "
+                "as ice sheets collapse and sea levels rise."
+            ),
             "katastrofy",
         ),
         # politické konflikty

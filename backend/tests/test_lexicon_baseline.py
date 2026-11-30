@@ -49,16 +49,17 @@ def test_extended_baseline_counts() -> None:
     measured = evaluate(EXTRA)
 
     assert measured.rows == 143
-    assert measured.topic_correct == 93
+    assert measured.topic_correct == 95
     assert measured.certain_rows == 93
-    assert measured.certain_topic_correct == 67
+    assert measured.certain_topic_correct == 69
     assert measured.tone_correct == 135
-    assert _other_topic_hits(measured) == (39, 88)
+    assert _other_topic_hits(measured) == (41, 88)
     assert measured.topic_counts["nasili"] == [13, 6]
     assert measured.settings["S1"].false_hide == 0
     assert measured.settings["S2"].false_hide == 4
     assert measured.settings["S4"].false_hide == 2
-    assert measured.settings["S1"].true_hide == 6
+    assert measured.settings["S1"].true_hide == 7
+    assert measured.settings["S2"].true_hide == 23
     assert measured.settings["S3"].true_hide == 6
     assert measured.settings["S4"].true_hide == 5
     assert measured.duration_ms < 2000
