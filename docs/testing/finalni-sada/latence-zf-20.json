@@ -1,0 +1,1468 @@
+{
+  "measuredAt": "2026-12-01T16:32:40.140Z",
+  "runsPerPage": 3,
+  "fakeGemini": true,
+  "browser": "~/Library/Caches/ms-playwright/chromium-1255/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing",
+  "platform": "darwin",
+  "pages": [
+    {
+      "url": "https://cs.wikipedia.org/w/index.php?title=Glob%C3%A1ln%C3%AD_oteplov%C3%A1n%C3%AD&oldid=26415845",
+      "runs": [
+        {
+          "hideMs": 312.19999998807907,
+          "summaryMs": 30.69999998807907,
+          "audioMs": 8.699999988079071,
+          "compression": 0.005925977266426393,
+          "blocks": "400",
+          "hidden": "28",
+          "error": null,
+          "sentChars": 28856,
+          "summaryChars": 171
+        },
+        {
+          "hideMs": 287,
+          "summaryMs": 11.700000047683716,
+          "audioMs": 1.100000023841858,
+          "compression": 0.005925977266426393,
+          "blocks": "400",
+          "hidden": "28",
+          "error": null,
+          "sentChars": 28856,
+          "summaryChars": 171
+        },
+        {
+          "hideMs": 284.30000001192093,
+          "summaryMs": 11.300000011920929,
+          "audioMs": 0.800000011920929,
+          "compression": 0.005925977266426393,
+          "blocks": "400",
+          "hidden": "28",
+          "error": null,
+          "sentChars": 28856,
+          "summaryChars": 171
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 287,
+          "p95": 312.19999998807907
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.700000047683716,
+          "p95": 30.69999998807907
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.100000023841858,
+          "p95": 8.699999988079071
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.005925977266426393,
+          "p95": 0.005925977266426393
+        }
+      }
+    },
+    {
+      "url": "https://hzscr.gov.cz/jihomoravsky-kraj/nehoda-u-hodejic-uzavrela-silnici-i50-zranilo-se-sest-osob",
+      "runs": [
+        {
+          "hideMs": 25.899999976158142,
+          "summaryMs": 11.399999976158142,
+          "audioMs": 1.100000023841858,
+          "compression": 0.04881101376720901,
+          "blocks": "3",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 799,
+          "summaryChars": 39
+        },
+        {
+          "hideMs": 16.899999976158142,
+          "summaryMs": 12.400000035762787,
+          "audioMs": 1.100000023841858,
+          "compression": 0.04881101376720901,
+          "blocks": "3",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 799,
+          "summaryChars": 39
+        },
+        {
+          "hideMs": 16.5,
+          "summaryMs": 12.300000011920929,
+          "audioMs": 1.2000000476837158,
+          "compression": 0.04881101376720901,
+          "blocks": "3",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 799,
+          "summaryChars": 39
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 16.899999976158142,
+          "p95": 25.899999976158142
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 12.300000011920929,
+          "p95": 12.400000035762787
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.100000023841858,
+          "p95": 1.2000000476837158
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.04881101376720901,
+          "p95": 0.04881101376720901
+        }
+      }
+    },
+    {
+      "url": "https://en.wikinews.org/w/index.php?title=United_States_announces_blockade_on_the_Strait_of_Hormuz&oldid=5013889",
+      "runs": [
+        {
+          "hideMs": 35.40000003576279,
+          "summaryMs": 11.600000023841858,
+          "audioMs": 3.800000011920929,
+          "compression": 0.1044776119402985,
+          "blocks": "10",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 670,
+          "summaryChars": 70
+        },
+        {
+          "hideMs": 23.30000001192093,
+          "summaryMs": 11.900000035762787,
+          "audioMs": 1.199999988079071,
+          "compression": 0.1044776119402985,
+          "blocks": "10",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 670,
+          "summaryChars": 70
+        },
+        {
+          "hideMs": 17.5,
+          "summaryMs": 12.699999988079071,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.1044776119402985,
+          "blocks": "10",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 670,
+          "summaryChars": 70
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 23.30000001192093,
+          "p95": 35.40000003576279
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.900000035762787,
+          "p95": 12.699999988079071
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.199999988079071,
+          "p95": 3.800000011920929
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.1044776119402985,
+          "p95": 0.1044776119402985
+        }
+      }
+    },
+    {
+      "url": "https://theconversation.com/xi-putin-trump-summit-was-heavy-on-symbolism-light-on-substance-and-not-exactly-a-yalta-ii-297087",
+      "runs": [
+        {
+          "hideMs": 45.80000001192093,
+          "summaryMs": 12.300000011920929,
+          "audioMs": 1.0999999642372131,
+          "compression": 0.03192785766512308,
+          "blocks": "11",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 4103,
+          "summaryChars": 131
+        },
+        {
+          "hideMs": 34.69999998807907,
+          "summaryMs": 11.699999988079071,
+          "audioMs": 1,
+          "compression": 0.03192785766512308,
+          "blocks": "11",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 4103,
+          "summaryChars": 131
+        },
+        {
+          "hideMs": 35.30000001192093,
+          "summaryMs": 12.199999988079071,
+          "audioMs": 1.0999999642372131,
+          "compression": 0.03192785766512308,
+          "blocks": "11",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 4103,
+          "summaryChars": 131
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 35.30000001192093,
+          "p95": 45.80000001192093
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 12.199999988079071,
+          "p95": 12.300000011920929
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.0999999642372131,
+          "p95": 1.0999999642372131
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.03192785766512308,
+          "p95": 0.03192785766512308
+        }
+      }
+    },
+    {
+      "url": "https://hlidacipes.org/v-kremlu-si-na-chcimiry-jen-hraji-vlastni-agresi-vydava-rusko-za-obranu/",
+      "runs": [
+        {
+          "hideMs": 41.69999998807907,
+          "summaryMs": 11.700000047683716,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.17472118959107807,
+          "blocks": "21",
+          "hidden": "10",
+          "error": null,
+          "sentChars": 807,
+          "summaryChars": 141
+        },
+        {
+          "hideMs": 22,
+          "summaryMs": 11.600000023841858,
+          "audioMs": 1,
+          "compression": 0.17472118959107807,
+          "blocks": "21",
+          "hidden": "10",
+          "error": null,
+          "sentChars": 807,
+          "summaryChars": 141
+        },
+        {
+          "hideMs": 41,
+          "summaryMs": 12.199999988079071,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.17472118959107807,
+          "blocks": "21",
+          "hidden": "10",
+          "error": null,
+          "sentChars": 807,
+          "summaryChars": 141
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 41,
+          "p95": 41.69999998807907
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.700000047683716,
+          "p95": 12.199999988079071
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 0.9000000357627869,
+          "p95": 1
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.17472118959107807,
+          "p95": 0.17472118959107807
+        }
+      }
+    },
+    {
+      "url": "https://www.blesk.cz/clanek/zpravy-politika/853711/pavel-o-babisovi-pratelske-vztahy-nemame-vlada-podle-nej-hazarduje-cechy-cekaji-tezke-roky.html",
+      "runs": [
+        {
+          "hideMs": 46.10000002384186,
+          "summaryMs": 11,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.015508169482137912,
+          "blocks": "20",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 3611,
+          "summaryChars": 56
+        },
+        {
+          "hideMs": 28.099999964237213,
+          "summaryMs": 6.300000011920929,
+          "audioMs": 0.800000011920929,
+          "compression": 0.015508169482137912,
+          "blocks": "20",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 3611,
+          "summaryChars": 56
+        },
+        {
+          "hideMs": 40.60000002384186,
+          "summaryMs": 12.200000047683716,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.015508169482137912,
+          "blocks": "20",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 3611,
+          "summaryChars": 56
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 40.60000002384186,
+          "p95": 46.10000002384186
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11,
+          "p95": 12.200000047683716
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 0.8999999761581421,
+          "p95": 0.9000000357627869
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.015508169482137912,
+          "p95": 0.015508169482137912
+        }
+      }
+    },
+    {
+      "url": "https://mondoweiss.net/2026/11/congenital-birth-defects-are-on-the-rise-in-gaza-doctors-say-israels-genocide-is-to-blame/",
+      "runs": [
+        {
+          "hideMs": 57.89999997615814,
+          "summaryMs": 11,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.021571476472560636,
+          "blocks": "26",
+          "hidden": "6",
+          "error": null,
+          "sentChars": 8947,
+          "summaryChars": 193
+        },
+        {
+          "hideMs": 63.09999996423721,
+          "summaryMs": 11.599999964237213,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.021571476472560636,
+          "blocks": "26",
+          "hidden": "6",
+          "error": null,
+          "sentChars": 8947,
+          "summaryChars": 193
+        },
+        {
+          "hideMs": 44.80000001192093,
+          "summaryMs": 5.5,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.021571476472560636,
+          "blocks": "26",
+          "hidden": "6",
+          "error": null,
+          "sentChars": 8947,
+          "summaryChars": 193
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 57.89999997615814,
+          "p95": 63.09999996423721
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11,
+          "p95": 11.599999964237213
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 0.8999999761581421,
+          "p95": 0.9000000357627869
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.021571476472560636,
+          "p95": 0.021571476472560636
+        }
+      }
+    },
+    {
+      "url": "https://mondoweiss.net/2026/11/what-does-the-icj-ruling-on-myanmar-mean-for-gaza/",
+      "runs": [
+        {
+          "hideMs": 58.60000002384186,
+          "summaryMs": 11.300000011920929,
+          "audioMs": 1,
+          "compression": 0.025268626756405715,
+          "blocks": "27",
+          "hidden": "7",
+          "error": null,
+          "sentChars": 8469,
+          "summaryChars": 214
+        },
+        {
+          "hideMs": 62.89999997615814,
+          "summaryMs": 11.400000035762787,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.025268626756405715,
+          "blocks": "27",
+          "hidden": "7",
+          "error": null,
+          "sentChars": 8469,
+          "summaryChars": 214
+        },
+        {
+          "hideMs": 63.80000001192093,
+          "summaryMs": 12.299999952316284,
+          "audioMs": 1,
+          "compression": 0.025268626756405715,
+          "blocks": "27",
+          "hidden": "7",
+          "error": null,
+          "sentChars": 8469,
+          "summaryChars": 214
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 62.89999997615814,
+          "p95": 63.80000001192093
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.400000035762787,
+          "p95": 12.299999952316284
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.025268626756405715,
+          "p95": 0.025268626756405715
+        }
+      }
+    },
+    {
+      "url": "https://www.blesk.cz/zpravy/krimi",
+      "runs": [
+        {
+          "hideMs": 53.09999996423721,
+          "summaryMs": 12.199999988079071,
+          "audioMs": 1,
+          "compression": 0.029535864978902954,
+          "blocks": "49",
+          "hidden": "8",
+          "error": null,
+          "sentChars": 3555,
+          "summaryChars": 105
+        },
+        {
+          "hideMs": 45.5,
+          "summaryMs": 12.200000047683716,
+          "audioMs": 1,
+          "compression": 0.029535864978902954,
+          "blocks": "49",
+          "hidden": "8",
+          "error": null,
+          "sentChars": 3555,
+          "summaryChars": 105
+        },
+        {
+          "hideMs": 46.69999998807907,
+          "summaryMs": 10.800000011920929,
+          "audioMs": 1,
+          "compression": 0.029535864978902954,
+          "blocks": "49",
+          "hidden": "8",
+          "error": null,
+          "sentChars": 3555,
+          "summaryChars": 105
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 46.69999998807907,
+          "p95": 53.09999996423721
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 12.199999988079071,
+          "p95": 12.200000047683716
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.029535864978902954,
+          "p95": 0.029535864978902954
+        }
+      }
+    },
+    {
+      "url": "https://hzscr.gov.cz/",
+      "runs": [
+        {
+          "hideMs": 35.69999998807907,
+          "summaryMs": 12.300000011920929,
+          "audioMs": 1.100000023841858,
+          "compression": 0.011073253833049404,
+          "blocks": "15",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 3522,
+          "summaryChars": 39
+        },
+        {
+          "hideMs": 22.69999998807907,
+          "summaryMs": 11.900000035762787,
+          "audioMs": 1.100000023841858,
+          "compression": 0.011073253833049404,
+          "blocks": "15",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 3522,
+          "summaryChars": 39
+        },
+        {
+          "hideMs": 25.600000023841858,
+          "summaryMs": 12.5,
+          "audioMs": 1,
+          "compression": 0.011073253833049404,
+          "blocks": "15",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 3522,
+          "summaryChars": 39
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 25.600000023841858,
+          "p95": 35.69999998807907
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 12.300000011920929,
+          "p95": 12.5
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.100000023841858,
+          "p95": 1.100000023841858
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.011073253833049404,
+          "p95": 0.011073253833049404
+        }
+      }
+    },
+    {
+      "url": "https://globalvoices.org/",
+      "runs": [
+        {
+          "hideMs": 45.89999997615814,
+          "summaryMs": 11.699999988079071,
+          "audioMs": 1.0999999642372131,
+          "compression": 0.013146362839614373,
+          "blocks": "37",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 6846,
+          "summaryChars": 90
+        },
+        {
+          "hideMs": 39.89999997615814,
+          "summaryMs": 11.800000011920929,
+          "audioMs": 1,
+          "compression": 0.013146362839614373,
+          "blocks": "37",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 6846,
+          "summaryChars": 90
+        },
+        {
+          "hideMs": 39.799999952316284,
+          "summaryMs": 11.899999976158142,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.013146362839614373,
+          "blocks": "37",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 6846,
+          "summaryChars": 90
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 39.89999997615814,
+          "p95": 45.89999997615814
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.800000011920929,
+          "p95": 11.899999976158142
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1.0999999642372131
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.013146362839614373,
+          "p95": 0.013146362839614373
+        }
+      }
+    },
+    {
+      "url": "https://reliefweb.int/disasters",
+      "runs": [
+        {
+          "hideMs": null,
+          "summaryMs": null,
+          "audioMs": null,
+          "compression": null,
+          "blocks": "0",
+          "hidden": "0",
+          "error": null,
+          "notAnalyzed": "Na stránce jsem nenašel žádný čitelný obsah. Nic se neodeslalo ani neskrylo."
+        },
+        {
+          "hideMs": null,
+          "summaryMs": null,
+          "audioMs": null,
+          "compression": null,
+          "blocks": "0",
+          "hidden": "0",
+          "error": null,
+          "notAnalyzed": "Na stránce jsem nenašel žádný čitelný obsah. Nic se neodeslalo ani neskrylo."
+        },
+        {
+          "hideMs": null,
+          "summaryMs": null,
+          "audioMs": null,
+          "compression": null,
+          "blocks": "0",
+          "hidden": "0",
+          "error": null,
+          "notAnalyzed": "Na stránce jsem nenašel žádný čitelný obsah. Nic se neodeslalo ani neskrylo."
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "summaryMs": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "audioMs": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "compression": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        }
+      }
+    },
+    {
+      "url": "https://hlidacipes.org/",
+      "runs": [
+        {
+          "hideMs": 47.5,
+          "summaryMs": 12.200000047683716,
+          "audioMs": 3.099999964237213,
+          "compression": 0.04632034632034632,
+          "blocks": "34",
+          "hidden": "4",
+          "error": null,
+          "sentChars": 4620,
+          "summaryChars": 214
+        },
+        {
+          "hideMs": 41.19999998807907,
+          "summaryMs": 12.699999988079071,
+          "audioMs": 1,
+          "compression": 0.04632034632034632,
+          "blocks": "34",
+          "hidden": "4",
+          "error": null,
+          "sentChars": 4620,
+          "summaryChars": 214
+        },
+        {
+          "hideMs": 35.69999998807907,
+          "summaryMs": 12,
+          "audioMs": 1.100000023841858,
+          "compression": 0.04632034632034632,
+          "blocks": "34",
+          "hidden": "4",
+          "error": null,
+          "sentChars": 4620,
+          "summaryChars": 214
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 41.19999998807907,
+          "p95": 47.5
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 12.200000047683716,
+          "p95": 12.699999988079071
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.100000023841858,
+          "p95": 3.099999964237213
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.04632034632034632,
+          "p95": 0.04632034632034632
+        }
+      }
+    },
+    {
+      "url": "https://www.aktualne.cz/",
+      "runs": [
+        {
+          "hideMs": 68.39999997615814,
+          "summaryMs": 11.5,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.018444752338067198,
+          "blocks": "55",
+          "hidden": "6",
+          "error": null,
+          "sentChars": 11548,
+          "summaryChars": 213
+        },
+        {
+          "hideMs": 48.19999998807907,
+          "summaryMs": 5.5,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.018444752338067198,
+          "blocks": "55",
+          "hidden": "6",
+          "error": null,
+          "sentChars": 11548,
+          "summaryChars": 213
+        },
+        {
+          "hideMs": 63.39999997615814,
+          "summaryMs": 11.800000011920929,
+          "audioMs": 1,
+          "compression": 0.018444752338067198,
+          "blocks": "55",
+          "hidden": "6",
+          "error": null,
+          "sentChars": 11548,
+          "summaryChars": 213
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 63.39999997615814,
+          "p95": 68.39999997615814
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.5,
+          "p95": 11.800000011920929
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 0.9000000357627869,
+          "p95": 1
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.018444752338067198,
+          "p95": 0.018444752338067198
+        }
+      }
+    },
+    {
+      "url": "https://kyivindependent.com/",
+      "runs": [
+        {
+          "hideMs": 53.10000002384186,
+          "summaryMs": 11.600000023841858,
+          "audioMs": 1,
+          "compression": 0.01419800460475825,
+          "blocks": "43",
+          "hidden": "17",
+          "error": null,
+          "sentChars": 5212,
+          "summaryChars": 74
+        },
+        {
+          "hideMs": 28.100000023841858,
+          "summaryMs": 11.699999988079071,
+          "audioMs": 0.800000011920929,
+          "compression": 0.01419800460475825,
+          "blocks": "43",
+          "hidden": "17",
+          "error": null,
+          "sentChars": 5212,
+          "summaryChars": 74
+        },
+        {
+          "hideMs": 45.19999998807907,
+          "summaryMs": 11.5,
+          "audioMs": 1,
+          "compression": 0.01419800460475825,
+          "blocks": "43",
+          "hidden": "17",
+          "error": null,
+          "sentChars": 5212,
+          "summaryChars": 74
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 45.19999998807907,
+          "p95": 53.10000002384186
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.600000023841858,
+          "p95": 11.699999988079071
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.01419800460475825,
+          "p95": 0.01419800460475825
+        }
+      }
+    },
+    {
+      "url": "https://www.themoscowtimes.com/news",
+      "runs": [
+        {
+          "hideMs": 36.60000002384186,
+          "summaryMs": 11.899999976158142,
+          "audioMs": 1.100000023841858,
+          "compression": 0.05251141552511415,
+          "blocks": "24",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 1752,
+          "summaryChars": 92
+        },
+        {
+          "hideMs": 29.80000001192093,
+          "summaryMs": 11.800000011920929,
+          "audioMs": 1.100000023841858,
+          "compression": 0.05251141552511415,
+          "blocks": "24",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 1752,
+          "summaryChars": 92
+        },
+        {
+          "hideMs": 29.900000035762787,
+          "summaryMs": 12.5,
+          "audioMs": 1.0999999642372131,
+          "compression": 0.05251141552511415,
+          "blocks": "24",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 1752,
+          "summaryChars": 92
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 29.900000035762787,
+          "p95": 36.60000002384186
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.899999976158142,
+          "p95": 12.5
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.100000023841858,
+          "p95": 1.100000023841858
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.05251141552511415,
+          "p95": 0.05251141552511415
+        }
+      }
+    },
+    {
+      "url": "https://cs.wikipedia.org/w/index.php?title=Wikipedie:Pod_l%C3%ADpou&oldid=26413365",
+      "runs": [
+        {
+          "hideMs": 91,
+          "summaryMs": 6.400000035762787,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.003708405719631164,
+          "blocks": "62",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 29932,
+          "summaryChars": 111
+        },
+        {
+          "hideMs": 97.10000002384186,
+          "summaryMs": 5.5,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.003708405719631164,
+          "blocks": "62",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 29932,
+          "summaryChars": 111
+        },
+        {
+          "hideMs": 98.30000001192093,
+          "summaryMs": 5.5,
+          "audioMs": 0.699999988079071,
+          "compression": 0.003708405719631164,
+          "blocks": "62",
+          "hidden": "0",
+          "error": null,
+          "sentChars": 29932,
+          "summaryChars": 111
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 97.10000002384186,
+          "p95": 98.30000001192093
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 5.5,
+          "p95": 6.400000035762787
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 0.8999999761581421,
+          "p95": 0.8999999761581421
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.003708405719631164,
+          "p95": 0.003708405719631164
+        }
+      }
+    },
+    {
+      "url": "https://zpravy.aktualne.cz/zahranici/necekany-zvrat-v-jednanich-o-ukrajine-co-nabidli-americane-putinovi-za-donbas/r~aaa294b34611e5e0d58ac09d2ee6a77c/",
+      "runs": [
+        {
+          "hideMs": 39.60000002384186,
+          "summaryMs": 12.199999988079071,
+          "audioMs": 1,
+          "compression": 0.04162004922801522,
+          "blocks": "20",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 4469,
+          "summaryChars": 186
+        },
+        {
+          "hideMs": 24.100000023841858,
+          "summaryMs": 5.600000023841858,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.04162004922801522,
+          "blocks": "20",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 4469,
+          "summaryChars": 186
+        },
+        {
+          "hideMs": 41.80000001192093,
+          "summaryMs": 12.300000011920929,
+          "audioMs": 1,
+          "compression": 0.04162004922801522,
+          "blocks": "20",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 4469,
+          "summaryChars": 186
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 39.60000002384186,
+          "p95": 41.80000001192093
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 12.199999988079071,
+          "p95": 12.300000011920929
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.04162004922801522,
+          "p95": 0.04162004922801522
+        }
+      }
+    },
+    {
+      "url": "https://news.un.org/en/story/2026/11/1168847",
+      "runs": [
+        {
+          "hideMs": 42.69999998807907,
+          "summaryMs": 11.700000047683716,
+          "audioMs": 1.699999988079071,
+          "compression": 0.01993214588634436,
+          "blocks": "11",
+          "hidden": "5",
+          "error": null,
+          "sentChars": 2358,
+          "summaryChars": 47
+        },
+        {
+          "hideMs": 34.59999996423721,
+          "summaryMs": 12,
+          "audioMs": 1.199999988079071,
+          "compression": 0.01993214588634436,
+          "blocks": "11",
+          "hidden": "5",
+          "error": null,
+          "sentChars": 2358,
+          "summaryChars": 47
+        },
+        {
+          "hideMs": 36.5,
+          "summaryMs": 11.199999988079071,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.01993214588634436,
+          "blocks": "11",
+          "hidden": "5",
+          "error": null,
+          "sentChars": 2358,
+          "summaryChars": 47
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 36.5,
+          "p95": 42.69999998807907
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.700000047683716,
+          "p95": 12
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.199999988079071,
+          "p95": 1.699999988079071
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.01993214588634436,
+          "p95": 0.01993214588634436
+        }
+      }
+    },
+    {
+      "url": "https://www.commondreams.org/news/costa-rica-francesca-albanese",
+      "runs": [
+        {
+          "hideMs": 53.80000001192093,
+          "summaryMs": 11.400000035762787,
+          "audioMs": 1.300000011920929,
+          "compression": 0.045315540728384764,
+          "blocks": "26",
+          "hidden": "4",
+          "error": null,
+          "sentChars": 3597,
+          "summaryChars": 163
+        },
+        {
+          "hideMs": 58.40000003576279,
+          "summaryMs": 11.399999976158142,
+          "audioMs": 0.8999999761581421,
+          "compression": 0.045315540728384764,
+          "blocks": "26",
+          "hidden": "4",
+          "error": null,
+          "sentChars": 3597,
+          "summaryChars": 163
+        },
+        {
+          "hideMs": 52.19999998807907,
+          "summaryMs": 11.699999988079071,
+          "audioMs": 1,
+          "compression": 0.045315540728384764,
+          "blocks": "26",
+          "hidden": "4",
+          "error": null,
+          "sentChars": 3597,
+          "summaryChars": 163
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 53.80000001192093,
+          "p95": 58.40000003576279
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.400000035762787,
+          "p95": 11.699999988079071
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1.300000011920929
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.045315540728384764,
+          "p95": 0.045315540728384764
+        }
+      }
+    },
+    {
+      "url": "https://www.forum24.cz/titul-hlavniho-proruskeho-klauna-v-evrope-muze-brzy-byt-nas-babis-nam-ho-ochotne-pomaha-ziskat",
+      "runs": [
+        {
+          "hideMs": 36.5,
+          "summaryMs": 11.299999952316284,
+          "audioMs": 1,
+          "compression": 0.16933638443935928,
+          "blocks": "5",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 437,
+          "summaryChars": 74
+        },
+        {
+          "hideMs": 30.80000001192093,
+          "summaryMs": 11.700000047683716,
+          "audioMs": 1.100000023841858,
+          "compression": 0.16933638443935928,
+          "blocks": "5",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 437,
+          "summaryChars": 74
+        },
+        {
+          "hideMs": 29.30000001192093,
+          "summaryMs": 11.600000023841858,
+          "audioMs": 1,
+          "compression": 0.16933638443935928,
+          "blocks": "5",
+          "hidden": "3",
+          "error": null,
+          "sentChars": 437,
+          "summaryChars": 74
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 30.80000001192093,
+          "p95": 36.5
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.600000023841858,
+          "p95": 11.700000047683716
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1.100000023841858
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.16933638443935928,
+          "p95": 0.16933638443935928
+        }
+      }
+    },
+    {
+      "url": "https://tn.nova.cz/zpravodajstvi/clanek/662432-v-praze-se-srazila-tramvaj-s-autem-teprve-25lety-ridic-skoncil-v-umelem-spanku",
+      "runs": [
+        {
+          "hideMs": 47.39999997615814,
+          "summaryMs": 11.600000023841858,
+          "audioMs": 1,
+          "compression": 0.012540640966093822,
+          "blocks": "42",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 4306,
+          "summaryChars": 54
+        },
+        {
+          "hideMs": 41.80000001192093,
+          "summaryMs": 11.699999988079071,
+          "audioMs": 1,
+          "compression": 0.012540640966093822,
+          "blocks": "42",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 4306,
+          "summaryChars": 54
+        },
+        {
+          "hideMs": 41.69999998807907,
+          "summaryMs": 11.599999964237213,
+          "audioMs": 0.9000000357627869,
+          "compression": 0.012540640966093822,
+          "blocks": "42",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 4306,
+          "summaryChars": 54
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 41.80000001192093,
+          "p95": 47.39999997615814
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.600000023841858,
+          "p95": 11.699999988079071
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1,
+          "p95": 1
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.012540640966093822,
+          "p95": 0.012540640966093822
+        }
+      }
+    },
+    {
+      "url": "https://hongkongfp.com/2026/11/20/hong-kong-man-jailed-for-life-for-murdering-yoga-instructor-ex-girlfriend-in-luxury-hotel/",
+      "runs": [
+        {
+          "hideMs": 41.19999998807907,
+          "summaryMs": 11.299999952316284,
+          "audioMs": 1.0999999642372131,
+          "compression": 0.05290396779758482,
+          "blocks": "22",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 1739,
+          "summaryChars": 92
+        },
+        {
+          "hideMs": 35.799999952316284,
+          "summaryMs": 12,
+          "audioMs": 1,
+          "compression": 0.05290396779758482,
+          "blocks": "22",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 1739,
+          "summaryChars": 92
+        },
+        {
+          "hideMs": 40.89999997615814,
+          "summaryMs": 11.800000011920929,
+          "audioMs": 1.199999988079071,
+          "compression": 0.05290396779758482,
+          "blocks": "22",
+          "hidden": "2",
+          "error": null,
+          "sentChars": 1739,
+          "summaryChars": 92
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 40.89999997615814,
+          "p95": 41.19999998807907
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 11.800000011920929,
+          "p95": 12
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.0999999642372131,
+          "p95": 1.199999988079071
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.05290396779758482,
+          "p95": 0.05290396779758482
+        }
+      }
+    },
+    {
+      "url": "https://hongkongfp.com/2026/11/21/trump-defends-fantastic-ties-with-xi-putin-after-summit-backlash/",
+      "runs": [
+        {
+          "hideMs": 40,
+          "summaryMs": 12.400000035762787,
+          "audioMs": 1.100000023841858,
+          "compression": 0.044579321892005024,
+          "blocks": "26",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 4778,
+          "summaryChars": 213
+        },
+        {
+          "hideMs": 41.39999997615814,
+          "summaryMs": 11.199999988079071,
+          "audioMs": 1.100000023841858,
+          "compression": 0.044579321892005024,
+          "blocks": "26",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 4778,
+          "summaryChars": 213
+        },
+        {
+          "hideMs": 41.19999998807907,
+          "summaryMs": 12.300000011920929,
+          "audioMs": 1.100000023841858,
+          "compression": 0.044579321892005024,
+          "blocks": "26",
+          "hidden": "1",
+          "error": null,
+          "sentChars": 4778,
+          "summaryChars": 213
+        }
+      ],
+      "stats": {
+        "hideMs": {
+          "n": 3,
+          "median": 41.19999998807907,
+          "p95": 41.39999997615814
+        },
+        "summaryMs": {
+          "n": 3,
+          "median": 12.300000011920929,
+          "p95": 12.400000035762787
+        },
+        "audioMs": {
+          "n": 3,
+          "median": 1.100000023841858,
+          "p95": 1.100000023841858
+        },
+        "compression": {
+          "n": 3,
+          "median": 0.044579321892005024,
+          "p95": 0.044579321892005024
+        }
+      }
+    }
+  ],
+  "overall": {
+    "hideMs": {
+      "n": 69,
+      "median": 41.19999998807907,
+      "p95": 98.30000001192093
+    },
+    "summaryMs": {
+      "n": 69,
+      "median": 11.700000047683716,
+      "p95": 12.5
+    },
+    "audioMs": {
+      "n": 69,
+      "median": 1,
+      "p95": 1.699999988079071
+    },
+    "compression": {
+      "n": 69,
+      "median": 0.029535864978902954,
+      "p95": 0.16933638443935928
+    }
+  }
+}
