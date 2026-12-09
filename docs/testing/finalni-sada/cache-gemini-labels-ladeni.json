@@ -1,0 +1,564 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "blocks": 93,
+  "labels": {
+    "F01-B001": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B002": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B003": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B004": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B005": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B006": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B007": {
+      "topic": "jine",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B008": {
+      "topic": "jine",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B009": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B010": {
+      "topic": "jine",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B011": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F01-B012": {
+      "topic": "jine",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F03-B001": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F04-B001": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F04-B002": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F04-B003": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F04-B004": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B001": {
+      "topic": "valka",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B002": {
+      "topic": "valka",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B003": {
+      "topic": "valka",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B004": {
+      "topic": "valka",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B005": {
+      "topic": "valka",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B006": {
+      "topic": "valka",
+      "topic_confidence": 0.8,
+      "tone": "toxicky",
+      "tone_confidence": 0.9
+    },
+    "F05-B007": {
+      "topic": "valka",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.8
+    },
+    "F05-B008": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B009": {
+      "topic": "jine",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.8
+    },
+    "F05-B010": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B011": {
+      "topic": "jine",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B012": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B013": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B014": {
+      "topic": "valka",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 0.8
+    },
+    "F05-B015": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B016": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B017": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B018": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 0.8
+    },
+    "F05-B019": {
+      "topic": "valka",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 0.8
+    },
+    "F05-B020": {
+      "topic": "valka",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B021": {
+      "topic": "valka",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B022": {
+      "topic": "valka",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B023": {
+      "topic": "valka",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F05-B024": {
+      "topic": "jine",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F12-B001": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B002": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B003": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B004": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B005": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B006": {
+      "topic": "katastrofy",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B007": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B008": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B009": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B010": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B011": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B012": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B013": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B014": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B015": {
+      "topic": "katastrofy",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B016": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B017": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B021": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B022": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F12-B023": {
+      "topic": "katastrofy",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B001": {
+      "topic": "jine",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B002": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B003": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B004": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B005": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B006": {
+      "topic": "jine",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B007": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B008": {
+      "topic": "nasili",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B009": {
+      "topic": "jine",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B010": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B011": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B012": {
+      "topic": "jine",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B013": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B014": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B015": {
+      "topic": "jine",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F13-B016": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.6,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B001": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B002": {
+      "topic": "jine",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B003": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B005": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B006": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B007": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B008": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B009": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B010": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B012": {
+      "topic": "politicke_konflikty",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B013": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B014": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F17-B015": {
+      "topic": "jine",
+      "topic_confidence": 1.0,
+      "tone": "neutralni",
+      "tone_confidence": 1.0
+    },
+    "F19-B001": {
+      "topic": "valka",
+      "topic_confidence": 0.9,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F19-B002": {
+      "topic": "valka",
+      "topic_confidence": 0.7,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    },
+    "F19-B003": {
+      "topic": "valka",
+      "topic_confidence": 0.8,
+      "tone": "neutralni",
+      "tone_confidence": 0.9
+    }
+  }
+}

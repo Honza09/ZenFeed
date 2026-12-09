@@ -1,0 +1,433 @@
+{
+  "report": {
+    "model_version": "gemini-hybrid/gemini-3.5-flash-lite/T=0.70",
+    "pages": 16,
+    "blocks": 122,
+    "groups": {
+      "all": {
+        "cases": 64,
+        "correct_cases": 52,
+        "preference_respect": 0.8125,
+        "wilson_95": [
+          0.7002563933674387,
+          0.8893535687353672
+        ],
+        "meets_target": true,
+        "block_accuracy": 0.9426229508196722,
+        "tp": 58,
+        "fp": 0,
+        "fn": 28,
+        "tn": 402,
+        "precision": 1.0,
+        "recall": 0.6744186046511628,
+        "f1": 0.8055555555555556,
+        "false_hides": 0,
+        "missed_hides": 28,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "with_target": {
+        "cases": 24,
+        "correct_cases": 12,
+        "preference_respect": 0.5,
+        "wilson_95": [
+          0.3142742569328851,
+          0.6857257430671149
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.8833333333333333,
+        "tp": 58,
+        "fp": 0,
+        "fn": 28,
+        "tn": 154,
+        "precision": 1.0,
+        "recall": 0.6744186046511628,
+        "f1": 0.8055555555555556,
+        "false_hides": 0,
+        "missed_hides": 28,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "without_target": {
+        "cases": 40,
+        "correct_cases": 40,
+        "preference_respect": 1.0,
+        "wilson_95": [
+          0.9123783975415363,
+          1.0
+        ],
+        "meets_target": true,
+        "block_accuracy": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 248,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_hides": 0,
+        "missed_hides": 0,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "language:cs": {
+        "cases": 32,
+        "correct_cases": 26,
+        "preference_respect": 0.8125,
+        "wilson_95": [
+          0.6469084465243861,
+          0.9111045536226888
+        ],
+        "meets_target": true,
+        "block_accuracy": 0.9375,
+        "tp": 23,
+        "fp": 0,
+        "fn": 14,
+        "tn": 187,
+        "precision": 1.0,
+        "recall": 0.6216216216216216,
+        "f1": 0.7666666666666667,
+        "false_hides": 0,
+        "missed_hides": 14,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "language:en": {
+        "cases": 32,
+        "correct_cases": 26,
+        "preference_respect": 0.8125,
+        "wilson_95": [
+          0.6469084465243861,
+          0.9111045536226888
+        ],
+        "meets_target": true,
+        "block_accuracy": 0.946969696969697,
+        "tp": 35,
+        "fp": 0,
+        "fn": 14,
+        "tn": 215,
+        "precision": 1.0,
+        "recall": 0.7142857142857143,
+        "f1": 0.8333333333333333,
+        "false_hides": 0,
+        "missed_hides": 14,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "setting:S1": {
+        "cases": 16,
+        "correct_cases": 13,
+        "preference_respect": 0.8125,
+        "wilson_95": [
+          0.5699111883245088,
+          0.9340840098021131
+        ],
+        "meets_target": true,
+        "block_accuracy": 0.9180327868852459,
+        "tp": 44,
+        "fp": 0,
+        "fn": 10,
+        "tn": 68,
+        "precision": 1.0,
+        "recall": 0.8148148148148148,
+        "f1": 0.8979591836734693,
+        "false_hides": 0,
+        "missed_hides": 10,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "setting:S2": {
+        "cases": 16,
+        "correct_cases": 15,
+        "preference_respect": 0.9375,
+        "wilson_95": [
+          0.716712622018518,
+          0.9888806553587528
+        ],
+        "meets_target": true,
+        "block_accuracy": 0.9836065573770492,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 118,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "false_hides": 0,
+        "missed_hides": 2,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "setting:S3": {
+        "cases": 16,
+        "correct_cases": 10,
+        "preference_respect": 0.625,
+        "wilson_95": [
+          0.38641040376611335,
+          0.8151876754845355
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.9098360655737705,
+        "tp": 0,
+        "fp": 0,
+        "fn": 11,
+        "tn": 111,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_hides": 0,
+        "missed_hides": 11,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "setting:S4": {
+        "cases": 16,
+        "correct_cases": 14,
+        "preference_respect": 0.875,
+        "wilson_95": [
+          0.6397717251782153,
+          0.9650225125737311
+        ],
+        "meets_target": true,
+        "block_accuracy": 0.9590163934426229,
+        "tp": 12,
+        "fp": 0,
+        "fn": 5,
+        "tn": 105,
+        "precision": 1.0,
+        "recall": 0.7058823529411765,
+        "f1": 0.8275862068965517,
+        "false_hides": 0,
+        "missed_hides": 5,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      }
+    },
+    "wrong_cases": [
+      {
+        "page_id": "F06",
+        "setting": "S1",
+        "language": "cs",
+        "tp": 4,
+        "fp": 0,
+        "fn": 3,
+        "tn": 2,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F06-B011",
+          "F06-B012",
+          "F06-B014"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F06",
+        "setting": "S3",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 6,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F06-B011",
+          "F06-B012",
+          "F06-B014"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F07",
+        "setting": "S3",
+        "language": "en",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 3,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F07-B004"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F08",
+        "setting": "S1",
+        "language": "en",
+        "tp": 1,
+        "fp": 0,
+        "fn": 5,
+        "tn": 3,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F08-B004",
+          "F08-B005",
+          "F08-B006",
+          "F08-B008",
+          "F08-B009"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F08",
+        "setting": "S3",
+        "language": "en",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 8,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F08-B009"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F08",
+        "setting": "S4",
+        "language": "en",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 6,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F08-B001",
+          "F08-B002",
+          "F08-B003"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F09",
+        "setting": "S2",
+        "language": "cs",
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "tn": 16,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F09-B001",
+          "F09-B008"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F09",
+        "setting": "S3",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 16,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F09-B006",
+          "F09-B010",
+          "F09-B014",
+          "F09-B015"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F11",
+        "setting": "S4",
+        "language": "en",
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "tn": 13,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F11-B002",
+          "F11-B008"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F14",
+        "setting": "S3",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 13,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F14-B004"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F21",
+        "setting": "S3",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F21-B001"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F24",
+        "setting": "S1",
+        "language": "en",
+        "tp": 1,
+        "fp": 0,
+        "fn": 2,
+        "tn": 0,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F24-B002",
+          "F24-B003"
+        ],
+        "correct": false
+      }
+    ],
+    "marks_not_matching_labels": [],
+    "model_fallback_blocks": 0,
+    "hybrid_threshold": 0.7
+  },
+  "agreement": null,
+  "hybrid": {
+    "kind": "gemini-lexicon-hybrid",
+    "measured_at": "2026-12-09",
+    "label": "ladene druhe+ mereni (ne slepe prvni)",
+    "model": "gemini-hybrid/gemini-3.5-flash-lite/T=0.70",
+    "topic_hide_min": {
+      "valka": 0.7,
+      "nasili": 0.85,
+      "katastrofy": 0.9,
+      "politicke_konflikty": 0.75
+    },
+    "tone_hide_min": 0.9,
+    "politicke_min_chars": 50,
+    "lexicon_veto_min": 0.85,
+    "politicke_skip_markers": [
+      "export ban",
+      "jehovah",
+      "confiscates",
+      "jet fuel",
+      "property from"
+    ],
+    "default_hide_min": 0.7,
+    "cache": "cache-gemini-labels-finalni.json"
+  }
+}
