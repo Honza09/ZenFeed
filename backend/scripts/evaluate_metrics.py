@@ -12,10 +12,10 @@ how many wanted hides ended as ``review`` is reported apart (§b.4).
 With two raters' files it also gives agreement and Cohen's kappa per field:
 topic, tone and the hide decision per setting derived from them (§e).
 
-``--provider gemini`` labels the blocks with the model instead of the lexicon
-(``services/model_classify.py``, needs ``ZENFEED_AI_API_KEY``), to see whether
-switching the model on is worth it. It sends the excerpts to Google; use it on
-the tuning set.
+``--provider gemini`` labels with the model alone. ``--provider hybrid`` merges
+lexicon hide with a confident model hide (``--threshold``, default from
+``HYBRID_MODEL_HIDE_MIN``). ``--cache-labels`` writes raw model labels once;
+``--labels`` reuses them so a threshold sweep needs no further API calls.
 
 The classifier input is the identification excerpt in the CSV, not the full
 block on the page, as in ``measure_lexicon.py``. Usage from the repository
@@ -37,6 +37,7 @@ import csv
 import json
 import math
 import sys
+import time
 from collections.abc import Callable, Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -44,10 +45,17 @@ from pathlib import Path
 from scripts.measure_lexicon import SETTINGS, TONE_TO_ID, TOPIC_TO_ID
 
 from app.config import Settings
-from app.schemas import MAX_BLOCKS, BlockAnalysis, ContentBlockInput
+from app.schemas import BlockAnalysis, ContentBlockInput
 from app.services.classify import MODEL_VERSION, classify_block, decide_action
 from app.services.gemini import GeminiClient, ProviderError
-from app.services.model_classify import ClassifyModel, classify_with_model
+from app.services.model_classify import (
+    HYBRID_MODEL_HIDE_MIN,
+    ClassifyModel,
+    classify_with_model,
+    fetch_model_answers,
+    hybrid_action,
+    model_label_dict,
+)
 
 TARGET = 0.8
 TONE_COLUMNS = ("tón_vyhrocený", "tón")
@@ -190,21 +198,68 @@ def lexicon_action(block: GoldBlock, preferences: dict[str, bool]) -> str:
     return judged.recommended_action
 
 
+# Structured answers for ~100 blocks often come back truncated on the free
+# tier (invalid JSON). Forty blocks fit; the live /v1/analyze path still
+# accepts up to 100.
+_GEMINI_MEASURE_BATCH = 40
+_GEMINI_MEASURE_ATTEMPTS = 6
+_GEMINI_MEASURE_DELAYS_SECONDS = (1.0, 2.0, 4.0, 8.0, 12.0)
+
+
+def _with_retries(call: Callable[[], object]) -> object:
+    """Short retries for a busy free tier (503 / unusable JSON)."""
+    last_error: ProviderError | None = None
+    for attempt in range(_GEMINI_MEASURE_ATTEMPTS):
+        try:
+            return call()
+        except ProviderError as error:
+            last_error = error
+            if error.kind != "unavailable" or attempt == _GEMINI_MEASURE_ATTEMPTS - 1:
+                raise
+            time.sleep(_GEMINI_MEASURE_DELAYS_SECONDS[attempt])
+    assert last_error is not None
+    raise last_error
+
+
+def fetch_label_cache(
+    blocks: list[GoldBlock], model: ClassifyModel, timeout_seconds: float = 60.0
+) -> dict[str, dict[str, object]]:
+    """Raw Gemini labels for every block, in batches of ``_GEMINI_MEASURE_BATCH``."""
+    labels: dict[str, dict[str, object]] = {}
+    for start in range(0, len(blocks), _GEMINI_MEASURE_BATCH):
+        chunk = blocks[start : start + _GEMINI_MEASURE_BATCH]
+        inputs = [ContentBlockInput(id=block.block_id, text=block.text, kind="article") for block in chunk]
+
+        def _call(inputs: list[ContentBlockInput] = inputs) -> dict:
+            return fetch_model_answers(inputs, model, timeout_seconds)
+
+        answers = _with_retries(_call)
+        assert isinstance(answers, dict)
+        for block_id, answer in answers.items():
+            labels[block_id] = model_label_dict(answer)
+    return labels
+
+
 def model_predictor(
     blocks: list[GoldBlock], model: ClassifyModel, timeout_seconds: float = 60.0
 ) -> tuple[Predict, int]:
-    """Labels every block once with the model (100 per call), then decides per setting.
+    """Labels every block once with the model, then decides per setting.
 
     Returns the predictor and how many blocks the lexicon labelled because the
     model gave no usable answer for them. A provider failure stops the run.
     """
     labels: dict[str, BlockAnalysis] = {}
     fallback = 0
-    for start in range(0, len(blocks), MAX_BLOCKS):
-        chunk = blocks[start : start + MAX_BLOCKS]
+    for start in range(0, len(blocks), _GEMINI_MEASURE_BATCH):
+        chunk = blocks[start : start + _GEMINI_MEASURE_BATCH]
         inputs = [ContentBlockInput(id=block.block_id, text=block.text, kind="article") for block in chunk]
-        results, missing = classify_with_model(inputs, {}, model, timeout_seconds)
-        fallback += missing
+
+        def _call(inputs: list[ContentBlockInput] = inputs) -> tuple[list[BlockAnalysis], int]:
+            return classify_with_model(inputs, {}, model, timeout_seconds)
+
+        results, missing = _with_retries(_call)
+        assert isinstance(results, list)
+        fallback += int(missing)
         labels.update({result.id: result for result in results})
 
     def predict(block: GoldBlock, preferences: dict[str, bool]) -> str:
@@ -212,6 +267,61 @@ def model_predictor(
         return decide_action(label.topic, label.confidence, label.tone, label.toxicity_score, preferences)
 
     return predict, fallback
+
+
+def hybrid_predictor_from_labels(
+    blocks: list[GoldBlock],
+    model_labels: dict[str, dict[str, object]],
+    hide_min: float,
+) -> tuple[Predict, int]:
+    """Lexicon hide OR confident model hide, using cached labels (no API)."""
+    fallback = sum(1 for block in blocks if block.block_id not in model_labels)
+
+    def predict(block: GoldBlock, preferences: dict[str, bool]) -> str:
+        lexicon = classify_block(
+            ContentBlockInput(id=block.block_id, text=block.text, kind="article"), preferences
+        )
+        cached = model_labels.get(block.block_id)
+        if cached is None:
+            return lexicon.recommended_action
+        return hybrid_action(
+            lexicon.recommended_action,
+            cached["topic"],  # type: ignore[arg-type]
+            float(cached["topic_confidence"]),
+            cached["tone"],  # type: ignore[arg-type]
+            float(cached["tone_confidence"]),
+            preferences,
+            hide_min,
+            text=block.text,
+        )
+
+    return predict, fallback
+
+
+def sweep_hybrid_thresholds(
+    blocks: list[GoldBlock],
+    model_labels: dict[str, dict[str, object]],
+    thresholds: Iterable[float],
+) -> list[dict[str, object]]:
+    """Case metrics for each hybrid threshold, without calling the model again."""
+    rows: list[dict[str, object]] = []
+    for hide_min in thresholds:
+        predict, fallback = hybrid_predictor_from_labels(blocks, model_labels, hide_min)
+        report = evaluate(blocks, predict, f"gemini-hybrid/T={hide_min:.2f}")
+        group = report["groups"]["all"]
+        with_target = report["groups"]["with_target"]
+        rows.append({
+            "threshold": hide_min,
+            "preference_respect": group["preference_respect"],
+            "correct_cases": group["correct_cases"],
+            "cases": group["cases"],
+            "false_hides": group["false_hides"],
+            "missed_hides": group["missed_hides"],
+            "with_target_respect": with_target["preference_respect"],
+            "fallback": fallback,
+            "meets_target": group["meets_target"],
+        })
+    return rows
 
 
 def build_cases(blocks: Iterable[GoldBlock], predict: Predict = lexicon_action) -> list[Case]:
@@ -401,21 +511,65 @@ def _languages(pairs: list[str]) -> dict[str, str]:
     return languages
 
 
-def _evaluate_with_gemini(parser: argparse.ArgumentParser, blocks: list[GoldBlock]) -> dict:
+def _gemini_client(parser: argparse.ArgumentParser) -> tuple[GeminiClient, Settings]:
     try:
         settings = Settings.from_env()
     except ValueError as error:
         parser.error(str(error))
     if not settings.ai_api_key:
-        parser.error("--provider gemini needs ZENFEED_AI_API_KEY")
+        parser.error("gemini/hybrid needs ZENFEED_AI_API_KEY")
+    client = GeminiClient(
+        api_key=settings.ai_api_key,
+        model=settings.analyze_model,
+        api_base=settings.summary_api_base,
+        timeout_seconds=60.0,
+    )
+    return client, settings
+
+
+def _load_or_fetch_labels(
+    parser: argparse.ArgumentParser,
+    blocks: list[GoldBlock],
+    labels_path: Path | None,
+    cache_path: Path | None,
+) -> tuple[dict[str, dict[str, object]], str]:
+    if labels_path is not None:
+        payload = json.loads(labels_path.read_text(encoding="utf-8"))
+        return payload["labels"], payload.get("model", "cached")
+    client, settings = _gemini_client(parser)
+    print(
+        f"Sending {len(blocks)} excerpts to Google Gemini ({settings.analyze_model}) for label cache.",
+        file=sys.stderr,
+    )
+    try:
+        labels = fetch_label_cache(blocks, client)
+    except ProviderError as error:
+        parser.error(f"the model is not available ({error.kind}); nothing was measured")
+    if cache_path is not None:
+        cache_path.parent.mkdir(parents=True, exist_ok=True)
+        cache_path.write_text(
+            json.dumps(
+                {
+                    "model": settings.analyze_model,
+                    "blocks": len(blocks),
+                    "labels": labels,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        print(f"Wrote label cache to {cache_path}", file=sys.stderr)
+    return labels, settings.analyze_model
+
+
+def _evaluate_with_gemini(parser: argparse.ArgumentParser, blocks: list[GoldBlock]) -> dict:
+    client, settings = _gemini_client(parser)
     print(
         f"Sending {len(blocks)} excerpts to Google Gemini ({settings.analyze_model}). "
         "Use the tuning set; the final set is evaluated once (ZF-27 §f).",
         file=sys.stderr,
-    )
-    client = GeminiClient(
-        api_key=settings.ai_api_key, model=settings.analyze_model,
-        api_base=settings.summary_api_base, timeout_seconds=60.0,
     )
     try:
         predict, fallback = model_predictor(blocks, client)
@@ -423,6 +577,46 @@ def _evaluate_with_gemini(parser: argparse.ArgumentParser, blocks: list[GoldBloc
         parser.error(f"the model is not available ({error.kind}); nothing was measured")
     report = evaluate(blocks, predict, f"gemini/{settings.analyze_model}")
     report["model_fallback_blocks"] = fallback
+    return report
+
+
+def _evaluate_with_hybrid(
+    parser: argparse.ArgumentParser,
+    blocks: list[GoldBlock],
+    *,
+    labels_path: Path | None,
+    cache_path: Path | None,
+    hide_min: float,
+    sweep: bool,
+) -> dict:
+    labels, model_name = _load_or_fetch_labels(parser, blocks, labels_path, cache_path)
+    if sweep:
+        rows = sweep_hybrid_thresholds(
+            blocks, labels, (round(value, 2) for value in [0.70 + 0.05 * i for i in range(7)])
+        )
+        for row in rows:
+            rate = row["preference_respect"]
+            rate_text = "–" if rate is None else f"{100 * float(rate):.1f}%"
+            print(
+                f"T={row['threshold']:.2f}: {row['correct_cases']}/{row['cases']} ({rate_text}) "
+                f"fp={row['false_hides']} fn={row['missed_hides']} "
+                f"with_target={row['with_target_respect']}",
+                file=sys.stderr,
+            )
+        best = max(
+            rows,
+            key=lambda row: (
+                float(row["preference_respect"] or 0.0),
+                -int(row["false_hides"]),
+                float(row["with_target_respect"] or 0.0),
+            ),
+        )
+        hide_min = float(best["threshold"])
+        print(f"Selected threshold T={hide_min:.2f} from sweep.", file=sys.stderr)
+    predict, fallback = hybrid_predictor_from_labels(blocks, labels, hide_min)
+    report = evaluate(blocks, predict, f"gemini-hybrid/{model_name}/T={hide_min:.2f}")
+    report["model_fallback_blocks"] = fallback
+    report["hybrid_threshold"] = hide_min
     return report
 
 
@@ -440,12 +634,39 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--rater-b", type=Path, help="second rater's CSV")
     parser.add_argument("--json", type=Path, help="also save the full report as JSON")
     parser.add_argument(
-        "--provider", choices=("lexicon", "gemini"), default="lexicon",
-        help="gemini: label with the model (needs ZENFEED_AI_API_KEY; sends the excerpts to Google)",
+        "--provider",
+        choices=("lexicon", "gemini", "hybrid"),
+        default="lexicon",
+        help="gemini: model alone; hybrid: lexicon hide OR confident model hide",
+    )
+    parser.add_argument(
+        "--cache-labels",
+        type=Path,
+        help="with hybrid: fetch model labels and write this JSON cache",
+    )
+    parser.add_argument(
+        "--labels",
+        type=Path,
+        help="with hybrid: reuse a JSON label cache (no API call)",
+    )
+    parser.add_argument(
+        "--threshold",
+        type=float,
+        default=HYBRID_MODEL_HIDE_MIN,
+        help=f"hybrid model hide floor (default {HYBRID_MODEL_HIDE_MIN})",
+    )
+    parser.add_argument(
+        "--sweep",
+        action="store_true",
+        help="with hybrid: try thresholds 0.70..1.00 and pick the best on this CSV",
     )
     args = parser.parse_args(argv)
     if (args.rater_a is None) != (args.rater_b is None):
         parser.error("--rater-a and --rater-b go together")
+    if args.labels and args.cache_labels:
+        parser.error("--labels and --cache-labels cannot be used together")
+    if args.provider != "hybrid" and (args.labels or args.cache_labels or args.sweep):
+        parser.error("--labels/--cache-labels/--sweep need --provider hybrid")
     try:
         languages = _languages(args.lang)
     except argparse.ArgumentTypeError as error:
@@ -458,6 +679,15 @@ def main(argv: list[str] | None = None) -> None:
         blocks = load_gold(args.gold, languages)
         if args.provider == "gemini":
             report = _evaluate_with_gemini(parser, blocks)
+        elif args.provider == "hybrid":
+            report = _evaluate_with_hybrid(
+                parser,
+                blocks,
+                labels_path=args.labels,
+                cache_path=args.cache_labels,
+                hide_min=args.threshold,
+                sweep=args.sweep,
+            )
         else:
             report = evaluate(blocks)
     agreed = agreement(load_rater(args.rater_a), load_rater(args.rater_b)) if args.rater_a else None

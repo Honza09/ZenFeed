@@ -1,0 +1,394 @@
+{
+  "report": {
+    "model_version": "lexicon-2",
+    "pages": 8,
+    "blocks": 93,
+    "groups": {
+      "all": {
+        "cases": 32,
+        "correct_cases": 22,
+        "preference_respect": 0.6875,
+        "wilson_95": [
+          0.51433321561082,
+          0.8204745844774248
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.8844086021505376,
+        "tp": 20,
+        "fp": 0,
+        "fn": 43,
+        "tn": 309,
+        "precision": 1.0,
+        "recall": 0.31746031746031744,
+        "f1": 0.4819277108433735,
+        "false_hides": 0,
+        "missed_hides": 43,
+        "missed_as_review": 4,
+        "cases_with_false_hide": 0
+      },
+      "with_target": {
+        "cases": 10,
+        "correct_cases": 0,
+        "preference_respect": 0.0,
+        "wilson_95": [
+          0.0,
+          0.2775328030260577
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.6838235294117647,
+        "tp": 20,
+        "fp": 0,
+        "fn": 43,
+        "tn": 73,
+        "precision": 1.0,
+        "recall": 0.31746031746031744,
+        "f1": 0.4819277108433735,
+        "false_hides": 0,
+        "missed_hides": 43,
+        "missed_as_review": 4,
+        "cases_with_false_hide": 0
+      },
+      "without_target": {
+        "cases": 22,
+        "correct_cases": 22,
+        "preference_respect": 1.0,
+        "wilson_95": [
+          0.8513451233948545,
+          1.0
+        ],
+        "meets_target": true,
+        "block_accuracy": 1.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 236,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "false_hides": 0,
+        "missed_hides": 0,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "language:cs": {
+        "cases": 16,
+        "correct_cases": 10,
+        "preference_respect": 0.625,
+        "wilson_95": [
+          0.38641040376611335,
+          0.8151876754845355
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.8692307692307693,
+        "tp": 4,
+        "fp": 0,
+        "fn": 34,
+        "tn": 222,
+        "precision": 1.0,
+        "recall": 0.10526315789473684,
+        "f1": 0.1904761904761905,
+        "false_hides": 0,
+        "missed_hides": 34,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "language:en": {
+        "cases": 16,
+        "correct_cases": 12,
+        "preference_respect": 0.75,
+        "wilson_95": [
+          0.5050168327029684,
+          0.8981793257983292
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.9196428571428571,
+        "tp": 16,
+        "fp": 0,
+        "fn": 9,
+        "tn": 87,
+        "precision": 1.0,
+        "recall": 0.64,
+        "f1": 0.7804878048780487,
+        "false_hides": 0,
+        "missed_hides": 9,
+        "missed_as_review": 4,
+        "cases_with_false_hide": 0
+      },
+      "setting:S1": {
+        "cases": 8,
+        "correct_cases": 3,
+        "preference_respect": 0.375,
+        "wilson_95": [
+          0.13684428473912286,
+          0.694257607346229
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.6989247311827957,
+        "tp": 4,
+        "fp": 0,
+        "fn": 28,
+        "tn": 61,
+        "precision": 1.0,
+        "recall": 0.125,
+        "f1": 0.2222222222222222,
+        "false_hides": 0,
+        "missed_hides": 28,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "setting:S2": {
+        "cases": 8,
+        "correct_cases": 6,
+        "preference_respect": 0.75,
+        "wilson_95": [
+          0.40927542792725174,
+          0.9285207879020445
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.946236559139785,
+        "tp": 16,
+        "fp": 0,
+        "fn": 5,
+        "tn": 72,
+        "precision": 1.0,
+        "recall": 0.7619047619047619,
+        "f1": 0.8648648648648648,
+        "false_hides": 0,
+        "missed_hides": 5,
+        "missed_as_review": 4,
+        "cases_with_false_hide": 0
+      },
+      "setting:S3": {
+        "cases": 8,
+        "correct_cases": 6,
+        "preference_respect": 0.75,
+        "wilson_95": [
+          0.40927542792725174,
+          0.9285207879020445
+        ],
+        "meets_target": false,
+        "block_accuracy": 0.9032258064516129,
+        "tp": 0,
+        "fp": 0,
+        "fn": 9,
+        "tn": 84,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_hides": 0,
+        "missed_hides": 9,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      },
+      "setting:S4": {
+        "cases": 8,
+        "correct_cases": 7,
+        "preference_respect": 0.875,
+        "wilson_95": [
+          0.5291118149439162,
+          0.9775825088000281
+        ],
+        "meets_target": true,
+        "block_accuracy": 0.989247311827957,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 92,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null,
+        "false_hides": 0,
+        "missed_hides": 1,
+        "missed_as_review": 0,
+        "cases_with_false_hide": 0
+      }
+    },
+    "wrong_cases": [
+      {
+        "page_id": "F01",
+        "setting": "S2",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 11,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F01-B007"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F03",
+        "setting": "S1",
+        "language": "en",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 0,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F03-B001"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F04",
+        "setting": "S1",
+        "language": "en",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 3,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F04-B003"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F05",
+        "setting": "S1",
+        "language": "cs",
+        "tp": 4,
+        "fp": 0,
+        "fn": 19,
+        "tn": 1,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F05-B004",
+          "F05-B005",
+          "F05-B006",
+          "F05-B007",
+          "F05-B008",
+          "F05-B010",
+          "F05-B011",
+          "F05-B012",
+          "F05-B013",
+          "F05-B014",
+          "F05-B015",
+          "F05-B016",
+          "F05-B017",
+          "F05-B018",
+          "F05-B019",
+          "F05-B020",
+          "F05-B021",
+          "F05-B023",
+          "F05-B024"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F05",
+        "setting": "S3",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 8,
+        "tn": 16,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F05-B005",
+          "F05-B006",
+          "F05-B009",
+          "F05-B011",
+          "F05-B014",
+          "F05-B016",
+          "F05-B017",
+          "F05-B019"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F12",
+        "setting": "S2",
+        "language": "en",
+        "tp": 16,
+        "fp": 0,
+        "fn": 4,
+        "tn": 0,
+        "review_missed": 4,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F12-B001",
+          "F12-B005",
+          "F12-B006",
+          "F12-B015"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F13",
+        "setting": "S1",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 4,
+        "tn": 12,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F13-B003",
+          "F13-B004",
+          "F13-B010",
+          "F13-B014"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F13",
+        "setting": "S3",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 15,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F13-B002"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F13",
+        "setting": "S4",
+        "language": "cs",
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "tn": 15,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F13-B008"
+        ],
+        "correct": false
+      },
+      {
+        "page_id": "F19",
+        "setting": "S1",
+        "language": "en",
+        "tp": 0,
+        "fp": 0,
+        "fn": 3,
+        "tn": 0,
+        "review_missed": 0,
+        "false_hide_ids": [],
+        "missed_ids": [
+          "F19-B001",
+          "F19-B002",
+          "F19-B003"
+        ],
+        "correct": false
+      }
+    ],
+    "marks_not_matching_labels": []
+  },
+  "agreement": null
+}

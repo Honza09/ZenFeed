@@ -63,5 +63,8 @@ PYTHONPATH=backend python backend/scripts/evaluate_metrics.py docs/testing/pilot
 - End-to-end regrese 19 z 19 se slovníkem, včetně kontroly, že popup ukazuje upozornění pro slovník.
 - Ruční běh v rozšíření se zapnutým modelem proti falešnému Gemini: `/health` hlásí `gemini`, popup ukáže upozornění o Googlu, a když falešný model neodpoví klasifikací, backend použije slovník (demo stránka skryla stejných 6 bloků). V logu není text ani klíč.
 
+**Ověřené se skutečným klíčem (9. 12. 2026):**
+- Hybrid lexicon+Gemini na ZF-19: viz [`testing/finalni-sada/vysledek-gemini.md`](testing/finalni-sada/vysledek-gemini.md). Na finále **81,2 %** (52/64) po ladění prahů; čisté Gemini bez hybridu mělo 67,2 %. První slovníkové 64,1 % zůstává. Zapnutí v `/v1/analyze` používá `classify_with_hybrid`. Výchozí provider zůstává `lexicon`.
+
 **Neověřené:**
-- Kvalita skutečného modelu, latence, jestli název modelu existuje a skutečné limity. To vše čeká na běh se skutečným klíčem (příkaz výše).
+- Latence a denní limity free tieru při zapnutí v běžném prohlížeči (ne jen ve skriptu).
