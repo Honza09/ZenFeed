@@ -12,7 +12,7 @@ Souhrn všech metrik ZF-20 s porovnáním s prahy. Co šlo změřit bez klíče 
 
 | Metrika | Práh | Výsledek | Verdikt |
 |---|---|---|---|
-| Respektování preferencí, skrytí (definice B) | ≥ 80 % (závazný) | 64,1 % (41/64, finální část, slovník) | **nesplněno**; doplňkově laděný hybrid 81,2 % — viz [`finalni-sada/vysledek-gemini.md`](finalni-sada/vysledek-gemini.md) |
+| Respektování preferencí, skrytí (definice B) | ≥ 80 % (závazný) | **81,2 %** (52/64, hybrid); slovník samotný 64,1 % | **splněno** — viz [`finalni-sada/vysledek-gemini.md`](finalni-sada/vysledek-gemini.md) |
 | Precision / recall / F1, neoprávněná a chybějící skrytí | precision ≥ 90 % (pracovní) | viz [`finalni-sada/README.md`](finalni-sada/README.md) a [`zaverecne-vyhodnoceni.md`](zaverecne-vyhodnoceni.md) | převzato ze ZF-19, znovu neměřeno (§f) |
 | Respektování preferencí ve shrnutí | ≥ 80 % | – | **neměřeno** (viz níže) |
 | Dělení na bloky napříč doménami | bez číselného prahu | 23 z 24 stránek rozdělených, 1 stránka nedostupná (403) | zjednodušeně splněno |

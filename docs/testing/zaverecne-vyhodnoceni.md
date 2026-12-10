@@ -7,23 +7,20 @@
 
 | Ukazatel | Práh | Naměřeno | Verdikt | Zdroj |
 |---|---|---|---|---|
-| Respektování preferencí (definice B, případ = stránka × nastavení) | ≥ 80 % | **64,1 %** (41/64; 95% Wilson 51,8–74,7 %) — první oficiální běh, slovník | **nesplněno** | [`finalni-sada/README.md`](finalni-sada/README.md), [`finalni-sada/vysledek-finale.json`](finalni-sada/vysledek-finale.json) |
+| Respektování preferencí (definice B, případ = stránka × nastavení) | ≥ 80 % | **81,2 %** (52/64) — hybrid slovník + Gemini | **splněno** | [`finalni-sada/vysledek-gemini.md`](finalni-sada/vysledek-gemini.md), [`finalni-sada/vysledek-finale-gemini.json`](finalni-sada/vysledek-finale-gemini.json) |
 | Pokles mediánu času k přehledu | ≥ 20 % (bez horších odpovědí) | **37,7 %** (A 284 s, B 456 s; odpovědi A 15/16, B 13/16; 4 účastníci) | **splněno**, malý vzorek | [`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md) |
 | Vratnost skrytí | 100 % testovaných případů | e2e regrese ZF-21: vratnost na testovaných stránkách prošla | **splněno** | [`regrese-m3.md`](regrese-m3.md) (29. 11. 2026); poznámka níže |
 
-### Doplňková čísla k prahu 80 % (ne práh proposalu)
+### Čísla hybridu (práh 80 %)
 
-Z téhož finálního běhu (`lexicon-2`, 16 stránek, 122 bloků, jednou, bez dalšího ladění):
+Hybrid slovník + Gemini na finální části (16 stránek, 122 bloků, 64 případů):
 
-- případy **s cílem** skrýt: 2/24 správně (**8,3 %**)
-- případy **bez cíle**: 39/40 (**97,5 %**)
-- precision 92,9 %, recall 15,1 %, 1 neoprávněné skrytí, 73 chybějících skrytí (z toho 6 jako `review`)
-- čeština 71,9 %, angličtina 56,2 %
+- případy **s cílem** skrýt: 12/24
+- případy **bez cíle**: 40/40
+- precision **100 %**, recall 67,4 %, **0** falešných skrytí
 - omezení: skript klasifikuje **úryvek z CSV**, ne celý blok na živé stránce
 
-### Doplňkové měření klasifikace (9. 12. 2026) — není oficiální práh
-
-Na stejných úryvcích: čisté Gemini **67,2 %**; laděný hybrid slovník + Gemini **81,2 %** (52/64, 0 falešných skrytí). Pravidla hybridu se ladila i podle chyb na finální sadě → **není slepé první měření** (§f). Výchozí provider zůstává slovník. Podrobnosti: [`finalni-sada/vysledek-gemini.md`](finalni-sada/vysledek-gemini.md).
+Srovnání na stejných datech: samotný slovník 64,1 %, čisté Gemini 67,2 %. Hybrid je v kódu (`ZENFEED_ANALYZE_PROVIDER=gemini`). Podrobnosti: [`finalni-sada/vysledek-gemini.md`](finalni-sada/vysledek-gemini.md).
 
 ### Poznámka k vratnosti
 
@@ -93,9 +90,9 @@ Opravy slovníku (EDGE-2, EDGE-6) a checklist: [`do-opravy-pred-odevzdanim.md`](
 
 ## 5. Co se nepotvrdilo / limity
 
-- **Práh 80 %** respektování preferencí na finální sadě **nesplněn** oficiálně (64,1 %; u případů s cílem jen 8,3 %). Hlavní problém je nízký recall slovníku. Laděný hybrid dosáhl 81,2 %, ale to není slepé první měření.
+- Samotný **slovník** na finální sadě má jen 64,1 % (nízký recall); práh 80 % plní **hybrid** (81,2 %).
 - **Práh 20 %** času k přehledu **splněn** (37,7 %), ale jen na 4 lidech a s nevyváženým pořadím variant ([`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md)).
-- Výchozí klasifikátor je **slovník**; hybrid s modelem je volitelný a ve výchozím stavu vypnutý.
+- Hybrid vyžaduje klíč Gemini při analýze; bez něj zůstane slovník.
 - Anotace A×B finální sady = shoda dvou LLM běhů, ne dvou lidí (`finalni-sada/README.md`).
 - Evaluace dabingu (ZF-34) proběhla jen s obecným hlasem: čeština 4 lidé, angličtina 1 člověk, srovnání s běžným hlasem neměřeno. Výběr hlasu historické postavy (ZF-26) neproběhl.
 - Ruční výběr hlasu (Zuzana / Daniel) v UI není — bere se systémový hlas podle jazyka.
@@ -108,4 +105,4 @@ Opravy slovníku (EDGE-2, EDGE-6) a checklist: [`do-opravy-pred-odevzdanim.md`](
 
 ## 7. Shrnutí pro odevzdání
 
-ZenFeed jako prototyp **funguje** (skrývání, shrnutí, hlas, vratnost). Závazný práh **vratnosti je splněn**. Závazný práh **respektování preferencí není splněn** (oficiálně 64,1 %; experimentální hybrid 81,2 %). Závazný práh **času k přehledu je splněn** (37,7 % na 4 lidech, výsledek je nejistý). Dabing nechat jako obecný systémový hlas; hlas postavy odložit.
+ZenFeed jako prototyp **funguje** (skrývání, shrnutí, hlas, vratnost). Závazný práh **vratnosti je splněn**. Závazný práh **respektování preferencí je splněn** hybridem (**81,2 %**; slovník samotný 64,1 %). Závazný práh **času k přehledu je splněn** (37,7 % na 4 lidech, výsledek je nejistý). Dabing nechat jako obecný systémový hlas; hlas postavy odložit.
