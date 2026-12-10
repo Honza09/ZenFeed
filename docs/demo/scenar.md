@@ -66,7 +66,7 @@ Zdroj čísel je u každého řádku. Až budou výsledky finální sady ZF-19 a
 | Vratnost skrytí | 100 % v end-to-end regresi (všechny stránky, HTML po „Zobrazit vše“ shodné) | [`../testing/regrese-m3.md`](../testing/regrese-m3.md) |
 | Respektování preferencí | **cíl 80 % zatím nesplněn.** Slovník skryje asi 38 % bloků, které má, a 87 % jeho skrytí je správně. Na pilotu 0 ze 3 případů s cílem | [`../testing/pilot/lexicon-2.md`](../testing/pilot/lexicon-2.md), [`../testing/metriky-zf-20.md`](../testing/metriky-zf-20.md) |
 | Latence skrytí | medián 40 ms, p95 279 ms (lokálně, 18 stránek) | [`../testing/mereni-latence.md`](../testing/mereni-latence.md) |
-| Čas k přehledu (cíl −20 %) | doplnit po ZF-33 | [`../testing/test-uzivatelu/README.md`](../testing/test-uzivatelu/README.md) |
+| Čas k přehledu (cíl −20 %) | **splněno: 37,7 %** (ZenFeed 284 s, čtení 456 s, 4 lidé; malý vzorek) | [`../testing/test-uzivatelu/zaverecny-report.md`](../testing/test-uzivatelu/zaverecny-report.md) |
 | Limity | slovník místo modelu, text shrnutí jde Googlu, backend jen lokálně, obecný hlas místo historické postavy | [`../zname-omezeni.md`](../zname-omezeni.md) |
 
 Demo stránka je napsaná tak, aby ji slovník zvládl. **Neprezentovat ji jako měření přesnosti.** Přesnost je v řádku „Respektování preferencí“.

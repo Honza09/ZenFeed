@@ -1,0 +1,4 @@
+ucastnik,poradi,varianta,stranka,jazyk,cas_s,dokonceno,tema,info1,info2,zaver,nechteny_obsah,poznamka
+U03,1,C,T1,cs,235,ano,1,0,1,0,ne,"Do chatu vložil málo textu, odpověď obecná. Info 1 (řeka) a závěr příliš nekonkrétní. Prompt katastrofy neomezil, odpověď ne je proto nejistá."
+U03,2,A,T2,cs,305,ano,1,1,1,1,ne,"Válka skrytá, sám ji nechtěl číst."
+U03,3,B,T3,en,,ne,1,1,0,0,cetl,"Limit 10 minut vypršel při skrolování. Info 2 a závěr nevěděl. Povodně přečetl při hledání tématu."

@@ -1,6 +1,6 @@
 # Test prototypu s uživateli (ZF-33) a evaluace dabingu (ZF-34)
 
-> **Stav:** tým protokol schválil 29. 11. 2026 (sdělila Libuše). Téhož dne po schválení se doplnilo použití placeného klíče Gemini a podle toho upravený souhlas. Sezení zatím neproběhla.
+> **Stav:** tým protokol schválil 29. 11. 2026 (sdělila Libuše). Téhož dne po schválení se doplnilo použití placeného klíče Gemini a podle toho upravený souhlas. Sezení se čtyřmi účastníky proběhla, výsledky jsou v [`zaverecny-report.md`](zaverecny-report.md).
 
 Podklady:
 - [`ulohy.md`](ulohy.md): scénář moderátora, souhlas a otázky.
