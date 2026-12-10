@@ -123,6 +123,15 @@ Slovník tedy skrývá opatrně: když skryje, většinou správně, ale mnoho n
 - Věrnost shrnutí jsme větu po větě zkontrolovali na jedné stránce; jeden uvedený zdroj na stránce nebyl.
 - Dobu shrnutí a začátku zvuku se skutečným modelem ani sémantickou podobnost jsme neměřili. Ruční průchod 30. 11. 2026 v desktopovém Chrome se skutečným modelem Gemini ale prošel: shrnutí popisovalo viditelný obsah, ne skrytý, zobrazily se štítky použitého nastavení i označení syntetického hlasu a hlas shrnutí přehrál.
 
+### Test s uživateli (ZF-33, ZF-34)
+
+Čtyři lidé dělali stejnou úlohu na třech stránkách: udělat si přehled a vyhnout se nechtěnému tématu. Každý jednou se ZenFeed (A), jednou čtením bez nástroje (B) a jednou se shrnutím z ChatGPT (C).
+
+- Medián času k přehledu: A 284 s, B 456 s, C 305 s. Pokles A proti B je 37,7 %, cíl 20 % je splněn. Odpovědi nebyly horší (A 15 ze 16, B 13 ze 16).
+- Bez nástroje přečetli nechtěný obsah 3 ze 4 lidí. Se ZenFeed ho nečetl nikdo ze tří, kdo odpověděl jasně.
+- Hlas v češtině: všichni 4 ho sami spustili a zastavili, srozumitelnost měla medián 4,5 z 5 a označení syntetického hlasu zmínili všichni. Znovu by ho použil jen jeden. Angličtinu zkoušel jen jeden člověk.
+- Vzorek je malý a pořadí variant není plně vyvážené, výsledek je proto nejistý. Podrobnosti jsou v `docs/testing/test-uzivatelu/zaverecny-report.md`.
+
 ## 6. Splnění cílů a výstupů
 
 Funkce z proposalu jsou v prototypu zapracované; cíle přínosu zatím čekají na dosažení nebo ověření.
@@ -130,12 +139,13 @@ Funkce z proposalu jsou v prototypu zapracované; cíle přínosu zatím čekaj�
 | Cíl nebo výstup | Stav |
 | --- | --- |
 | Preference, skrývání s obnovením, shrnutí, okrajové stavy | hotovo |
-| Přehrání shrnutí syntetickým hlasem | hotovo s obecným hlasem |
+| Přehrání shrnutí syntetickým hlasem | hotovo s obecným hlasem; ověřeno s lidmi (čeština 4, angličtina 1) |
 | Neměnit text stránky, spouštění jen uživatelem | dodrženo |
 | Zdrojový kód, rozbalené rozšíření, README, popis architektury a API | hotovo |
 | Sada 24 stránek s anotacemi | hotovo (anotace jazykovým modelem) |
 | Vratnost skrytí 100 % | automatické kontroly vratnosti prošly na všech 24 stránkách sady |
 | Respektování preferencí alespoň 80 % | zatím 64,1 % |
+| Pokles mediánu času k přehledu alespoň 20 % | 37,7 % na 4 lidech (splněno, malý vzorek) |
 | 5–8 rozhovorů s uživateli | nahrazeno písemným dotazníkem s 10 odpověďmi |
 
 ## 7. Hranice prototypu a rizika
@@ -177,6 +187,7 @@ Technický scénář se ukázal jako proveditelný a hlavní prostor ke zlepšen
 | Rozsah MVP, architektura, API | `docs/mvp.md`, `docs/architecture.md`, `docs/API.md` |
 | Implementační plán a backlog | `zenfeed_implementacni_plan.md`, `docs/backlog/` |
 | Dotazník s uživateli | `docs/testing/rozhovory/zprava.md` |
+| Test s uživateli a hlas (ZF-33, ZF-34) | `docs/testing/test-uzivatelu/zaverecny-report.md` |
 | Metodika, finální sada, výsledek | `docs/testing/metodika-hodnoceni.md`, `docs/testing/finalni-sada/` |
 | Regrese, chyby, soukromí, latence, výsledky metrik (vysledky-zf-20.md), závěrečné vyhodnocení (zaverecne-vyhodnoceni.md) | `docs/testing/` |
 | Demo scénář | `docs/demo/scenar.md` |

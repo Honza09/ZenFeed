@@ -8,7 +8,7 @@
 | Ukazatel | Práh | Naměřeno | Verdikt | Zdroj |
 |---|---|---|---|---|
 | Respektování preferencí (definice B, případ = stránka × nastavení) | ≥ 80 % | **64,1 %** (41/64 případů; 95% Wilson 51,8–74,7 %) | **nesplněno** | [`finalni-sada/README.md`](finalni-sada/README.md), [`finalni-sada/vysledek-finale.json`](finalni-sada/vysledek-finale.json) |
-| Pokles mediánu času k přehledu | ≥ 20 % (bez horších odpovědí) | — | **neměřeno** | ZF-33 neproběhl; [`test-uzivatelu/zaznam-uloh.csv`](test-uzivatelu/zaznam-uloh.csv) je prázdná šablona |
+| Pokles mediánu času k přehledu | ≥ 20 % (bez horších odpovědí) | **37,7 %** (A 284 s, B 456 s; odpovědi A 15/16, B 13/16; 4 účastníci) | **splněno**, malý vzorek | [`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md) |
 | Vratnost skrytí | 100 % testovaných případů | e2e regrese ZF-21: vratnost na testovaných stránkách prošla | **splněno** | [`regrese-m3.md`](regrese-m3.md) (29. 11. 2026); poznámka níže |
 
 ### Doplňková čísla k prahu 80 % (ne práh proposalu)
@@ -90,18 +90,18 @@ Opravy slovníku (EDGE-2, EDGE-6) a checklist: [`do-opravy-pred-odevzdanim.md`](
 ## 5. Co se nepotvrdilo / limity
 
 - **Práh 80 %** respektování preferencí na finální sadě **nesplněn** (64,1 %; u případů s cílem jen 8,3 %). Hlavní problém je nízký recall.
-- **Práh 20 %** času k přehledu **neměřen** (chybí ZF-33 s účastníky).
+- **Práh 20 %** času k přehledu **splněn** (37,7 %), ale jen na 4 lidech a s nevyváženým pořadím variant ([`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md)).
 - Klasifikátor je **slovník**, ne model; nepozná kontext, přenesené významy vždy spolehlivě, ani `flooding` vs `flood` (viz seznam oprav).
 - Anotace A×B finální sady = shoda dvou LLM běhů, ne dvou lidí (`finalni-sada/README.md`).
-- Evaluace dabingu (ZF-34) a výběr hlasu historické postavy (ZF-26) neproběhly.
+- Evaluace dabingu (ZF-34) proběhla jen s obecným hlasem: čeština 4 lidé, angličtina 1 člověk, srovnání s běžným hlasem neměřeno. Výběr hlasu historické postavy (ZF-26) neproběhl.
 - Ruční výběr hlasu (Zuzana / Daniel) v UI není — bere se systémový hlas podle jazyka.
 
 ## 6. Doporučení k dabingu
 
 1. **Pro odevzdání MVP:** nechat **obecný systémový hlas** prohlížeče se štítkem „syntetický hlas“. To stačí k demu přehrání shrnutí.
 2. **Hlas pojmenované postavy** (Švejk / Sherlock) **nedoporučovat zapínat**, dokud není uzavřené ZF-26 (ochranné známky) a ZF-34 (evaluace s lidmi). Do té doby srovnání „běžný vs. postava“ = **neměřeno**.
-3. Až bude ZF-33/ZF-34: změřit aspoň samostatné spuštění/zastavení, srozumitelnost CS/EN a pochopení označení syntetického hlasu ([`test-uzivatelu/README.md`](test-uzivatelu/README.md) §8).
+3. Výsledek ZF-34 (čeština, 4 lidé): všichni hlas sami spustili a zastavili, srozumitelnost medián 4,5 z 5, označení zmínili všichni, znovu by ho použil 1 ze 4. Angličtina jen 1 člověk (s nápovědou, 3 z 5). Viz [`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md).
 
 ## 7. Shrnutí pro odevzdání
 
-ZenFeed jako prototyp **funguje** (skrývání, shrnutí, hlas, vratnost). Závazný práh **vratnosti je splněn**. Závazný práh **respektování preferencí není splněn**. Závazný práh **času k přehledu nebyl změřen**. Dabing nechat jako obecný systémový hlas; postavu a plnou evaluaci odložit.
+ZenFeed jako prototyp **funguje** (skrývání, shrnutí, hlas, vratnost). Závazný práh **vratnosti je splněn**. Závazný práh **respektování preferencí není splněn**. Závazný práh **času k přehledu je splněn** (37,7 % na 4 lidech, výsledek je nejistý). Dabing nechat jako obecný systémový hlas; hlas postavy a srovnání s běžným hlasem odložit.
