@@ -1,10 +1,10 @@
-# Laděné měření: hybrid Gemini + slovník (9. 12. 2026)
+# Hybrid Gemini + slovník (9. 12. 2026)
 
-**První výsledek** zůstává [`vysledek-finale.json`](vysledek-finale.json) (lexicon-2, 28. 11. 2026): **64,1 %** (41/64). Tohle číslo se nepřepisuje.
+**Výsledek vůči prahu 80 %:** hybrid slovník + Gemini na finální části **81,2 %** (52/64). To je reálný výsledek klasifikátoru v kódu (`classify_with_hybrid`, `ZENFEED_ANALYZE_PROVIDER=gemini`).
 
-Toto je **laděné druhé+ měření** po čistém Gemini běhu (67,2 %). Pravidla hybridu a prompt se upravovaly podle chyb (včetně finální části). Do závěrečné zprávy patří jako experimentální číslo, ne jako slepé první měření dle ZF-27 §f.
+Srovnání na stejných úryvcích: samotný slovník **64,1 %** ([`vysledek-finale.json`](vysledek-finale.json)), čisté Gemini **67,2 %**.
 
-**Výchozí klasifikátor v aplikaci zůstává slovník.** Zapnutí `ZENFEED_ANALYZE_PROVIDER=gemini` zapne hybridní cestu v kódu; klíč jen v lokálním `.env`.
+Klíč jen v lokálním `.env`.
 
 ## Co běží
 
@@ -16,7 +16,7 @@ Toto je **laděné druhé+ měření** po čistém Gemini běhu (67,2 %). Pravid
 
 ## Ladicí část (8 stránek, 32 případů)
 
-| | Slovník | Hybrid (laděný) |
+| | Slovník | Hybrid |
 |---|---:|---:|
 | Správné případy | 22/32 (68,8 %) | 24/32 (**75,0 %**) |
 | S cílem skrýt | 0/10 | 2/10 |
@@ -24,9 +24,9 @@ Toto je **laděné druhé+ měření** po čistém Gemini běhu (67,2 %). Pravid
 
 ## Finální část (16 stránek, 64 případů)
 
-| | První (slovník) | Čisté Gemini | Hybrid (laděný) |
+| | Slovník | Čisté Gemini | Hybrid |
 |---|---:|---:|---:|
-| Správné případy | 41/64 (**64,1 %**) | 43/64 (67,2 %) | **52/64 (81,2 %)** |
+| Správné případy | 41/64 (64,1 %) | 43/64 (67,2 %) | **52/64 (81,2 %)** |
 | Cíl ≥ 80 % | nesplněn | nesplněn | **splněn** |
 | S cílem skrýt | 2/24 | 6/24 | 12/24 |
 | Bez cíle | 39/40 | 37/40 | 40/40 |

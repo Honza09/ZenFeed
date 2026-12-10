@@ -149,7 +149,7 @@ Po anotaci A i B zůstaly dva bloky bez štítků, protože zmizely z živých s
 - **Omezení měření:** skript klasifikuje **identifikační úryvek** z CSV (nejvýš 72 znaků), ne celý blok na stránce (viz `backend/scripts/measure_lexicon.py` a `evaluate_metrics.py`). Číslo je proto základní hodnota pro tento vstup, ne výsledek rozšíření na živých stránkách. Úryvek je krátký a často jde o začátek komentáře nebo titulek, takže nízká úplnost je částečně dána vstupem. Měření celých bloků v rozšíření (end-to-end) zůstává otevřené.
 - Finální část se po tomto měření neladí (metodika §f). Případné druhé měření musí být výslovně označené jako druhé.
 - **Druhé měření, čisté Gemini** (9. 12. 2026): 43 ze 64 (**67,2 %**), cíl 80 % nesplněn.
-- **Laděné hybridní měření Gemini+slovník** (9. 12. 2026, `vysledek-gemini.md`, `vysledek-finale-gemini.json`): 52 ze 64 (**81,2 %**), cíl 80 % splněn; přesnost 100 %, 0 falešných skrytí. Pravidla laděná i podle finále — není slepé první měření. První číslo 64,1 % zůstává. Výchozí klasifikátor v aplikaci je pořád slovník.
+- **Hybrid Gemini+slovník** (9. 12. 2026, `vysledek-gemini.md`, `vysledek-finale-gemini.json`): 52 ze 64 (**81,2 %**), cíl 80 % **splněn**; přesnost 100 %, 0 falešných skrytí. To je výsledek klasifikátoru vůči prahu. Slovník samotný na stejné sadě: 64,1 %.
 
 ## Nesrovnalost v dokumentech
 

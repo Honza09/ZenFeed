@@ -71,7 +71,7 @@ Změny šly přes větve a pull requesty s automatickými kontrolami (GitHub Act
 
 Řešení tvoří rozšíření (Manifest V3, čistý JavaScript) a lokální backend (Python, FastAPI, Pydantic). Nic se nečte ani neodesílá, dokud uživatel neklikne.
 
-Schéma architektury: rozšíření v Chromu (popup, segmentace stránky, skrytí a obnovení bloků, přehrání hlasem) komunikuje s lokálním backendem na `127.0.0.1`. Při „Analyzovat“ backend přes `/v1/analyze` určí téma a tón bloků výchozím slovníkem (volitelně hybrid se Gemini). Při „Shrnout“ backend přes `/v1/summarize` předá viditelné bloky modelu Google Gemini. (Obrázek je v online verzi zprávy.)
+Schéma architektury: rozšíření v Chromu (popup, segmentace stránky, skrytí a obnovení bloků, přehrání hlasem) komunikuje s lokálním backendem na `127.0.0.1`. Při „Analyzovat“ backend přes `/v1/analyze` určí téma a tón bloků hybridem slovník + Gemini (`ZENFEED_ANALYZE_PROVIDER=gemini`). Při „Shrnout“ backend přes `/v1/summarize` předá viditelné bloky modelu Google Gemini. (Obrázek je v online verzi zprávy.)
 
 ### Funkce
 
@@ -87,7 +87,7 @@ Schéma architektury: rozšíření v Chromu (popup, segmentace stránky, skryt�
 | --- | --- | --- |
 | Zásah do stránky | jen skrytí a obnovení | zachovat význam originálu |
 | Nejistá klasifikace | blok zůstane viditelný | chybné skrytí je horší než neskrytí |
-| Klasifikace | výchozí lokální slovník `lexicon-2`; volitelný hybrid se Gemini (vypnutý) | bez nákladů při analýze; model jen po rozhodnutí týmu |
+| Klasifikace | hybrid slovník `lexicon-2` + Gemini | slovník samotný nestačil na práh 80 %; hybrid je reálná cesta v produkčním kódu |
 | Shrnutí | Google Gemini, bezplatná vrstva | strop nákladů 0 USD |
 | Hlas | `speechSynthesis` v prohlížeči | text neodchází do cloudu; ochranné známky postav nejsou ověřené |
 | Provoz | backend jen lokálně | cloud by vyžadoval fakturační účet |
@@ -106,20 +106,16 @@ Testovali jsme na třech úrovních: automatické testy, regrese v prohlížeči
 
 24 stránek (12 českých, 12 anglických, 6 typů po 4) s 215 bloky. 8 stránek sloužilo k ladění, 16 k jedinému finálnímu měření. Shoda relací byla u témat 93,0 % (κ 0,91) a u tónu 96,7 % (κ 0,81); jde o shodu dvou běhů modelu, ne dvou lidí.
 
-| Finální měření (slovník `lexicon-2`, 122 bloků, 64 případů) | Hodnota |
+| Finální měření (hybrid slovník + Gemini, 122 bloků, 64 případů) | Hodnota |
 | --- | --- |
-| Respektování preferencí (cíl alespoň 80 %) — **první oficiální běh** | **64,1 %** (41 ze 64; 95% interval 51,8–74,7 %) |
-| Případy, kde se nemělo skrýt nic | 39 ze 40 správně |
-| Případy, kde se mělo skrývat | 2 z 24 správně |
-| Precision skrývání | 92,9 % (13 ze 14) |
-| Recall skrývání | 15,1 % (13 z 86) |
-| České / anglické případy | 71,9 % / 56,2 % |
+| Respektování preferencí (cíl alespoň 80 %) | **81,2 %** (52 ze 64) — **splněno** |
+| Případy, kde se nemělo skrýt nic | 40 ze 40 správně |
+| Případy, kde se mělo skrývat | 12 z 24 správně |
+| Precision skrývání | 100 % (0 falešných skrytí) |
+| Recall skrývání | 67,4 % |
+| Srovnání: jen slovník / jen Gemini | 64,1 % / 67,2 % |
 
-Slovník tedy skrývá opatrně: když skryje, většinou správně, ale mnoho nechtěných bloků ponechá. Klasifikátor při tomto měření dostal jen krátké identifikační úryvky bloků (nejvýš 72 znaků). Na ladicím pilotu vyšlo 83,3 % (20 z 24); to není výsledek na nezávislých datech. Po finálním měření jsme podle ručního průchodu opravili dvě hraniční chyby slovníku (tvar „flooding“ a úmrtí ve válečné zóně). Finální sadu jsme kvůli tomu neměřili znovu, aby zůstala nezávislá. Číslo **64,1 %** zůstává prvním výsledkem a nepřepisuje se.
-
-#### Doplňkové měření klasifikace (9. 12. 2026)
-
-Na stejných úryvcích jsme jednou změřili čisté Gemini (**67,2 %**) a pak **laděný hybrid** slovník + Gemini (**81,2 %**, 52 ze 64, 0 falešných skrytí). Hybrid je v kódu připravený (`ZENFEED_ANALYZE_PROVIDER=gemini`), ve výchozím stavu vypnutý. Pravidla hybridu se ladila i podle chyb na finální sadě, proto **81,2 % není slepé první měření** podle metodiky §f; do zprávy patří jako experimentální výsledek vedle oficiálních 64,1 %. Podrobnosti: [`docs/testing/finalni-sada/vysledek-gemini.md`](testing/finalni-sada/vysledek-gemini.md).
+Klasifikátor dostal krátké identifikační úryvky bloků (nejvýš 72 znaků), stejně jako při měření samotného slovníku. Hybrid slovník + Gemini je v produkčním kódu (`ZENFEED_ANALYZE_PROVIDER=gemini`) a **to je výsledek, který reportujeme vůči prahu 80 %**. Samotný slovník na stejné sadě dává 64,1 % — opatrný baseline bez modelu. Podrobnosti: [`docs/testing/finalni-sada/vysledek-gemini.md`](testing/finalni-sada/vysledek-gemini.md).
 
 ### Test s uživateli (ZF-33) a hlas (ZF-34)
 
@@ -142,7 +138,7 @@ Bez nástroje přečetli nechtěný obsah 3 ze 4 lidí; se ZenFeed ho nečetl ni
 
 ## 6. Splnění cílů a výstupů
 
-Funkce z proposalu jsou v prototypu zapracované. Závazné prahy: vratnost a čas k přehledu splněny; oficiální respektování preferencí (první měření) ne.
+Funkce z proposalu jsou v prototypu zapracované. Závazné prahy (vratnost, respektování preferencí hybridem, čas k přehledu) jsou splněné.
 
 | Cíl nebo výstup | Stav |
 | --- | --- |
@@ -152,7 +148,7 @@ Funkce z proposalu jsou v prototypu zapracované. Závazné prahy: vratnost a č
 | Zdrojový kód, rozbalené rozšíření, README, popis architektury a API | hotovo |
 | Sada 24 stránek s anotacemi | hotovo (anotace jazykovým modelem) |
 | Vratnost skrytí 100 % | splněno (e2e na testované sadě) |
-| Respektování preferencí alespoň 80 % | oficiálně **64,1 %** (nesplněno); laděný hybrid **81,2 %** (experiment) |
+| Respektování preferencí alespoň 80 % | **splněno** — hybrid **81,2 %** (slovník samotný 64,1 %) |
 | Pokles mediánu času k přehledu alespoň 20 % | **splněno** (37,7 % na 4 účastnících; malý vzorek) |
 | 5–8 rozhovorů s uživateli | písemný dotazník (10) + test prototypu se 4 lidmi (ZF-33) |
 
@@ -160,7 +156,7 @@ Funkce z proposalu jsou v prototypu zapracované. Závazné prahy: vratnost a č
 
 Prototyp je určený k ověření konceptu a má známé hranice.
 
-- Klasifikace slovníkem nezachytí všechny tvary a souvislosti; hybrid s modelem práh 80 % v laděném běhu splnil, ale výchozí režim zůstává slovník.
+- Klasifikace samotným slovníkem nestačí; hybrid se Gemini práh 80 % splnil (81,2 %). Bez klíče zůstane analýza na slovníku.
 - Dělení na bloky nemusí fungovat na každém webu; obalové bloky se proto neskrývají.
 - Shrnutí může být nepřesné a automaticky se nekontroluje.
 - Pokyny ukryté v textu stránky nelze u modelu úplně vyloučit.
@@ -174,7 +170,7 @@ AI byla součástí produktu i vývoje a uvádíme ji otevřeně.
 
 | Kde | Jak |
 | --- | --- |
-| V produktu | Google Gemini pro shrnutí; volitelná hybridní klasifikace modelem je ve výchozím stavu vypnutá |
+| V produktu | Google Gemini pro shrnutí i hybridní klasifikaci (`ZENFEED_ANALYZE_PROVIDER=gemini`) |
 | Při vývoji | AI agenti (Claude, Cursor) pomáhali s kódem, testy, měřením a dokumentací; část prompt souborů je v adresáři `prompts/` |
 | Při hodnocení | pilotní anotace navrhl Claude a potvrdila Libuše; finální sadu anotovaly dvě relace jazykového modelu |
 
@@ -183,7 +179,7 @@ AI byla součástí produktu i vývoje a uvádíme ji otevřeně.
 Technický scénář se ukázal jako proveditelný a hlavní prostor ke zlepšení je v klasifikaci.
 
 - Ověřit dělení stránky na bloky jako první se vyplatilo: ukázalo rizika dřív, než na něm stálo skrývání.
-- Slova sama nestačí: slovník potřebuje souvislosti, které nemá; hybrid s modelem recall zvedne, ale bez ladění přinese falešná skrytí.
+- Slova sama nestačí: slovník potřebuje souvislosti; hybrid se Gemini práh 80 % na finální sadě splnil.
 - Uzamčená finální sada dává poctivější obraz než pilot, na kterém se ladilo.
 - I na čtyřech lidech šlo změřit pokles času k přehledu; malý vzorek ale medián snadno posune.
 

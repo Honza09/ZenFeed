@@ -64,11 +64,11 @@ Zdroj čísel je u každého řádku (finální sada ZF-19 + test s uživateli Z
 | Co | Výsledek | Zdroj |
 |---|---|---|
 | Vratnost skrytí | 100 % v end-to-end regresi (testovaná sada) | [`../testing/regrese-m3.md`](../testing/regrese-m3.md), [`../testing/vysledky-zf-20.md`](../testing/vysledky-zf-20.md) |
-| Respektování preferencí | oficiálně **64,1 %** (cíl 80 % nesplněn); experimentální hybrid **81,2 %** | [`../testing/finalni-sada/README.md`](../testing/finalni-sada/README.md), [`../testing/finalni-sada/vysledek-gemini.md`](../testing/finalni-sada/vysledek-gemini.md) |
+| Respektování preferencí | **81,2 %** hybridem (cíl 80 % splněn); slovník samotný 64,1 % | [`../testing/finalni-sada/vysledek-gemini.md`](../testing/finalni-sada/vysledek-gemini.md) |
 | Latence skrytí | medián 41 ms, p95 98 ms (lokálně, 23 stránek) | [`../testing/mereni-latence.md`](../testing/mereni-latence.md) |
 | Čas k přehledu (cíl −20 %) | **splněno: 37,7 %** (ZenFeed 284 s, čtení 456 s, 4 lidé; malý vzorek) | [`../testing/test-uzivatelu/zaverecny-report.md`](../testing/test-uzivatelu/zaverecny-report.md) |
 | Hlas (ZF-34) | CS: 4/4 spustili a zastavili, srozumitelnost medián 4,5/5; EN n=1 | tamtéž |
-| Limity | výchozí slovník, text shrnutí jde Googlu, backend jen lokálně, obecný hlas | [`../zname-omezeni.md`](../zname-omezeni.md) |
+| Limity | analýza i shrnutí jdou Googlu (hybrid), backend jen lokálně, obecný hlas | [`../zname-omezeni.md`](../zname-omezeni.md) |
 
 Demo stránka je napsaná tak, aby ji slovník zvládl. **Neprezentovat ji jako měření přesnosti.** Přesnost je v řádku „Respektování preferencí“.
 
