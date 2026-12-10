@@ -1,6 +1,6 @@
 # Známá omezení a zbytková rizika (ZF-22)
 
-Souhrn známých omezení a zbytkových rizik na jednom místě. U každého bodu je zdroj, kde je popsaný podrobně, nebo způsob, jak byl ověřen. Stav k 29. 11. 2026. Když se omezení odstraní, smaže se odsud i ze zdroje.
+Souhrn známých omezení a zbytkových rizik na jednom místě. U každého bodu je zdroj, kde je popsaný podrobně, nebo způsob, jak byl ověřen. Stav k 10. 12. 2026. Když se omezení odstraní, smaže se odsud i ze zdroje.
 
 ## Klasifikace (co se skryje)
 
@@ -19,7 +19,7 @@ Souhrn známých omezení a zbytkových rizik na jednom místě. U každého bod
 - Některé tvary a slova slovník nezná. Na smyšlených větách se zapnutou válkou a katastrofami zůstaly viditelné věty se slovy „flooded“, „flooding“, „bitva“, „bitvy“ a „battle“; věty s „floods“ a „povodně“ se skryly. Ověřeno 29. 11. 2026 přes `/v1/analyze`. Slovník se podle toho neladil.
 - Slovník nepozná zápor („nikdo nezemřel“), ironii ani kontext. Událost popsaná bez klíčového slova se nepozná vůbec. Zdroj: tamtéž.
 - Nejistá shoda (slabé vodítko) vede k `review`, tedy blok zůstane viditelný. Neskrytý nežádoucí blok je proto častější než neoprávněné skrytí. Zdroj: [`API.md`](API.md), [`kategorie-mvp.md`](kategorie-mvp.md).
-- Klasifikace modelem (Gemini) je připravená, ale **vypnutá**. Zapnutí je týmové rozhodnutí (kvóta, odesílání textu Googlu i při analýze) a kvalita skutečného modelu zatím není změřená. Zdroj: [`klasifikace-modelem.md`](klasifikace-modelem.md), [`rozhodnuti-zf-25.md`](rozhodnuti-zf-25.md).
+- Klasifikace modelem (hybrid slovník + Gemini) je v kódu připravená, ale **ve výchozím stavu vypnutá**. Zapnutí (`ZENFEED_ANALYZE_PROVIDER=gemini`) je týmové rozhodnutí (kvóta, odesílání textu Googlu i při analýze). Na finálních úryvcích: čisté Gemini 67,2 %, laděný hybrid **81,2 %** — to není slepé první měření (§f); oficiální výsledek slovníku zůstává **64,1 %**. Zdroj: [`testing/finalni-sada/vysledek-gemini.md`](testing/finalni-sada/vysledek-gemini.md), [`klasifikace-modelem.md`](klasifikace-modelem.md).
 
 ## Dělení stránky a skrývání
 
@@ -54,9 +54,9 @@ Souhrn známých omezení a zbytkových rizik na jednom místě. U každého bod
 ## Měření a hodnocení
 
 - Pilotní anotace navrhl Claude a potvrdila Libuše, takže nejsou nezávislé. Rozšířená sada R01–R12 byla při ladění `lexicon-2` měřena opakovaně, a proto je pro finální hodnocení „viděná“. Zdroj: [`testing/pilot/lexicon-2.md`](testing/pilot/lexicon-2.md), `CLAUDE.md`.
-- Finální sadu (24 stránek, 215 bloků) anotovaly dvě relace LLM agentů. Jejich shoda je shoda dvou běhů modelu, ne dvou lidí. U ladicí části chybí záznam výsledku po stránkách. Finální část jednou změřena: respektování preferencí **64,1 %** (cíl 80 % nesplněn). Zdroj: [`testing/finalni-sada/README.md`](testing/finalni-sada/README.md), [`backlog/28-zf-19.md`](backlog/28-zf-19.md), závěr v [`testing/zaverecne-vyhodnoceni.md`](testing/zaverecne-vyhodnoceni.md).
+- Finální sadu (24 stránek, 215 bloků) anotovaly dvě relace LLM agentů. Jejich shoda je shoda dvou běhů modelu, ne dvou lidí. Finální část jednou změřena slovníkem: respektování preferencí **64,1 %** (cíl 80 % nesplněn). Doplňkově laděný hybrid **81,2 %** (experiment). Zdroj: [`testing/finalni-sada/README.md`](testing/finalni-sada/README.md), [`testing/finalni-sada/vysledek-gemini.md`](testing/finalni-sada/vysledek-gemini.md), [`testing/zaverecne-vyhodnoceni.md`](testing/zaverecne-vyhodnoceni.md).
 - Latence je změřená jen lokálně, s falešným Gemini a v headless prohlížeči. Čas do shrnutí se skutečným modelem, začátek skutečného audia a semantic similarity změřené nejsou. Zdroj: [`testing/mereni-latence.md`](testing/mereni-latence.md).
-- Test s uživateli (ZF-33) a evaluace dabingu (ZF-34) zatím neproběhly. Přínos pro uživatele (zkrácení času k přehledu aspoň o 20 %) tedy není ověřený. Zdroj: [`testing/test-uzivatelu/README.md`](testing/test-uzivatelu/README.md). Záznam EDGE smoke a lexicon oprav: [`testing/do-opravy-pred-odevzdanim.md`](testing/do-opravy-pred-odevzdanim.md).
+- Test s uživateli (ZF-33) a evaluace dabingu (ZF-34) proběhly se **4 účastníky**. Pokles mediánu času k přehledu **37,7 %** (práh 20 % splněn), odpovědi A nejsou horší než B; vzorek je malý a pořadí variant nevyvážené. Hlas CS: 4/4 spustili a zastavili, srozumitelnost medián 4,5/5; EN jen 1 účastník. Zdroj: [`testing/test-uzivatelu/zaverecny-report.md`](testing/test-uzivatelu/zaverecny-report.md). Záznam EDGE smoke a lexicon oprav: [`testing/do-opravy-pred-odevzdanim.md`](testing/do-opravy-pred-odevzdanim.md).
 
 ## Zbytková rizika
 
@@ -64,7 +64,7 @@ Co se může pokazit i po opatřeních, která už v prototypu jsou.
 
 | Riziko | Dopad na uživatele | Co s tím děláme |
 |---|---|---|
-| Nežádoucí obsah zůstane viditelný | Přečte to, čemu se chtěl vyhnout | Omezení je přiznané (čísla výše). Klasifikace modelem je připravená, o zapnutí rozhodne tým. |
+| Nežádoucí obsah zůstane viditelný | Přečte to, čemu se chtěl vyhnout | Omezení je přiznané (čísla výše). Hybrid s modelem je připravený a ve výchozím stavu vypnutý; o zapnutí rozhodne tým. |
 | Skryje se blok, který se skrýt neměl | Přijde o informaci | U každého skrytí je „Zobrazit“ a důvod, „Zobrazit vše“ vrátí stránku. Nejistá shoda blok neskrývá. |
 | Stránka se rozdělí špatně | Skryje se příliš velký kus, nebo nic | Obalové bloky se neskrývají, vše lze vrátit. Obecné řešení pro libovolný web neslibujeme. |
 | Shrnutí je nepřesné nebo si něco vymyslí | Získá chybný obraz o stránce | Hlas i panel říkají, že jde o strojové shrnutí, panel odkazuje na původní stránku. Obsah shrnutí se automaticky nekontroluje. |

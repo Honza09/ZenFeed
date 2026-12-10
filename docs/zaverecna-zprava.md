@@ -47,7 +47,7 @@ Původní zadání počítalo i s přepisováním titulků a změnou tónu. Proj
 
 ## 3. Jak jsme postupovali
 
-Práci jsme rozdělili do 36 GitHub issues ve čtyřech týdenních milestones a nejrizikovější část, dělení stránky na bloky, jsme ověřovali první. Historie repozitáře běží od 24. 10. do 1. 12. 2026.
+Práci jsme rozdělili do 36 GitHub issues ve čtyřech týdenních milestones a nejrizikovější část, dělení stránky na bloky, jsme ověřovali první. Historie repozitáře běží od 24. 10. do 10. 12. 2026.
 
 | Milník | Obsah |
 | --- | --- |
@@ -71,7 +71,7 @@ Změny šly přes větve a pull requesty s automatickými kontrolami (GitHub Act
 
 Řešení tvoří rozšíření (Manifest V3, čistý JavaScript) a lokální backend (Python, FastAPI, Pydantic). Nic se nečte ani neodesílá, dokud uživatel neklikne.
 
-Schéma architektury: rozšíření v Chromu (popup, segmentace stránky, skrytí a obnovení bloků, přehrání hlasem) komunikuje s lokálním backendem na `127.0.0.1`. Při „Analyzovat“ backend přes `/v1/analyze` určí téma a tón bloků slovníkem. Při „Shrnout“ backend přes `/v1/summarize` předá viditelné bloky modelu Google Gemini. (Obrázek je v online verzi zprávy.)
+Schéma architektury: rozšíření v Chromu (popup, segmentace stránky, skrytí a obnovení bloků, přehrání hlasem) komunikuje s lokálním backendem na `127.0.0.1`. Při „Analyzovat“ backend přes `/v1/analyze` určí téma a tón bloků výchozím slovníkem (volitelně hybrid se Gemini). Při „Shrnout“ backend přes `/v1/summarize` předá viditelné bloky modelu Google Gemini. (Obrázek je v online verzi zprávy.)
 
 ### Funkce
 
@@ -87,7 +87,7 @@ Schéma architektury: rozšíření v Chromu (popup, segmentace stránky, skryt�
 | --- | --- | --- |
 | Zásah do stránky | jen skrytí a obnovení | zachovat význam originálu |
 | Nejistá klasifikace | blok zůstane viditelný | chybné skrytí je horší než neskrytí |
-| Klasifikace | lokální slovník `lexicon-2`; model Gemini volitelný a vypnutý | bez nákladů a bez odesílání textu při analýze |
+| Klasifikace | výchozí lokální slovník `lexicon-2`; volitelný hybrid se Gemini (vypnutý) | bez nákladů při analýze; model jen po rozhodnutí týmu |
 | Shrnutí | Google Gemini, bezplatná vrstva | strop nákladů 0 USD |
 | Hlas | `speechSynthesis` v prohlížeči | text neodchází do cloudu; ochranné známky postav nejsou ověřené |
 | Provoz | backend jen lokálně | cloud by vyžadoval fakturační účet |
@@ -108,14 +108,31 @@ Testovali jsme na třech úrovních: automatické testy, regrese v prohlížeči
 
 | Finální měření (slovník `lexicon-2`, 122 bloků, 64 případů) | Hodnota |
 | --- | --- |
-| Respektování preferencí (cíl alespoň 80 %) | 64,1 % (41 ze 64; 95% interval 51,8–74,7 %) |
+| Respektování preferencí (cíl alespoň 80 %) — **první oficiální běh** | **64,1 %** (41 ze 64; 95% interval 51,8–74,7 %) |
 | Případy, kde se nemělo skrýt nic | 39 ze 40 správně |
 | Případy, kde se mělo skrývat | 2 z 24 správně |
 | Precision skrývání | 92,9 % (13 ze 14) |
 | Recall skrývání | 15,1 % (13 z 86) |
 | České / anglické případy | 71,9 % / 56,2 % |
 
-Slovník tedy skrývá opatrně: když skryje, většinou správně, ale mnoho nechtěných bloků ponechá. Klasifikátor při tomto měření dostal jen krátké identifikační úryvky bloků (nejvýš 72 znaků). Na ladicím pilotu vyšlo 83,3 % (20 z 24); to není výsledek na nezávislých datech. Po finálním měření jsme podle ručního průchodu opravili dvě hraniční chyby slovníku (tvar „flooding“ a úmrtí ve válečné zóně). Finální sadu jsme kvůli tomu neměřili znovu, aby zůstala nezávislá.
+Slovník tedy skrývá opatrně: když skryje, většinou správně, ale mnoho nechtěných bloků ponechá. Klasifikátor při tomto měření dostal jen krátké identifikační úryvky bloků (nejvýš 72 znaků). Na ladicím pilotu vyšlo 83,3 % (20 z 24); to není výsledek na nezávislých datech. Po finálním měření jsme podle ručního průchodu opravili dvě hraniční chyby slovníku (tvar „flooding“ a úmrtí ve válečné zóně). Finální sadu jsme kvůli tomu neměřili znovu, aby zůstala nezávislá. Číslo **64,1 %** zůstává prvním výsledkem a nepřepisuje se.
+
+#### Doplňkové měření klasifikace (9. 12. 2026)
+
+Na stejných úryvcích jsme jednou změřili čisté Gemini (**67,2 %**) a pak **laděný hybrid** slovník + Gemini (**81,2 %**, 52 ze 64, 0 falešných skrytí). Hybrid je v kódu připravený (`ZENFEED_ANALYZE_PROVIDER=gemini`), ve výchozím stavu vypnutý. Pravidla hybridu se ladila i podle chyb na finální sadě, proto **81,2 % není slepé první měření** podle metodiky §f; do zprávy patří jako experimentální výsledek vedle oficiálních 64,1 %. Podrobnosti: [`docs/testing/finalni-sada/vysledek-gemini.md`](testing/finalni-sada/vysledek-gemini.md).
+
+### Test s uživateli (ZF-33) a hlas (ZF-34)
+
+Se čtyřmi účastníky (U01–U04) podle protokolu v `docs/testing/test-uzivatelu/`:
+
+| Ukazatel | Výsledek |
+| --- | --- |
+| Pokles mediánu času ZenFeed (A) proti čtení (B) | **37,7 %** (284 s proti 456 s) — práh 20 % **splněn** |
+| Správnost odpovědí | A 15/16, B 13/16 (A není horší) |
+| Hlas CS (ZF-34) | 4 ze 4 spustili a zastavili sami; srozumitelnost medián 4,5 z 5; označení syntetického hlasu zmínili všichni |
+| Hlas EN | jen 1 účastník (s nápovědou) |
+
+Bez nástroje přečetli nechtěný obsah 3 ze 4 lidí; se ZenFeed ho nečetl nikdo ze tří s jasnou odpovědí. ChatGPT medián 305 s (A o 6,9 % rychlejší). Vzorek je malý a pořadí variant není ideálně vyvážené; kompletní report: [`docs/testing/test-uzivatelu/zaverecny-report.md`](testing/test-uzivatelu/zaverecny-report.md).
 
 ### Latence a shrnutí
 
@@ -123,36 +140,27 @@ Slovník tedy skrývá opatrně: když skryje, většinou správně, ale mnoho n
 - Věrnost shrnutí jsme větu po větě zkontrolovali na jedné stránce; jeden uvedený zdroj na stránce nebyl.
 - Dobu shrnutí a začátku zvuku se skutečným modelem ani sémantickou podobnost jsme neměřili. Ruční průchod 30. 11. 2026 v desktopovém Chrome se skutečným modelem Gemini ale prošel: shrnutí popisovalo viditelný obsah, ne skrytý, zobrazily se štítky použitého nastavení i označení syntetického hlasu a hlas shrnutí přehrál.
 
-### Test s uživateli (ZF-33, ZF-34)
-
-Čtyři lidé dělali stejnou úlohu na třech stránkách: udělat si přehled a vyhnout se nechtěnému tématu. Každý jednou se ZenFeed (A), jednou čtením bez nástroje (B) a jednou se shrnutím z ChatGPT (C).
-
-- Medián času k přehledu: A 284 s, B 456 s, C 305 s. Pokles A proti B je 37,7 %, cíl 20 % je splněn. Odpovědi nebyly horší (A 15 ze 16, B 13 ze 16).
-- Bez nástroje přečetli nechtěný obsah 3 ze 4 lidí. Se ZenFeed ho nečetl nikdo ze tří, kdo odpověděl jasně.
-- Hlas v češtině: všichni 4 ho sami spustili a zastavili, srozumitelnost měla medián 4,5 z 5 a označení syntetického hlasu zmínili všichni. Znovu by ho použil jen jeden. Angličtinu zkoušel jen jeden člověk.
-- Vzorek je malý a pořadí variant není plně vyvážené, výsledek je proto nejistý. Podrobnosti jsou v `docs/testing/test-uzivatelu/zaverecny-report.md`.
-
 ## 6. Splnění cílů a výstupů
 
-Funkce z proposalu jsou v prototypu zapracované; cíle přínosu zatím čekají na dosažení nebo ověření.
+Funkce z proposalu jsou v prototypu zapracované. Závazné prahy: vratnost a čas k přehledu splněny; oficiální respektování preferencí (první měření) ne.
 
 | Cíl nebo výstup | Stav |
 | --- | --- |
 | Preference, skrývání s obnovením, shrnutí, okrajové stavy | hotovo |
-| Přehrání shrnutí syntetickým hlasem | hotovo s obecným hlasem; ověřeno s lidmi (čeština 4, angličtina 1) |
+| Přehrání shrnutí syntetickým hlasem | hotovo s obecným hlasem; ZF-34 se 4 lidmi (CS), EN 1 |
 | Neměnit text stránky, spouštění jen uživatelem | dodrženo |
 | Zdrojový kód, rozbalené rozšíření, README, popis architektury a API | hotovo |
 | Sada 24 stránek s anotacemi | hotovo (anotace jazykovým modelem) |
-| Vratnost skrytí 100 % | automatické kontroly vratnosti prošly na všech 24 stránkách sady |
-| Respektování preferencí alespoň 80 % | zatím 64,1 % |
-| Pokles mediánu času k přehledu alespoň 20 % | 37,7 % na 4 lidech (splněno, malý vzorek) |
-| 5–8 rozhovorů s uživateli | nahrazeno písemným dotazníkem s 10 odpověďmi |
+| Vratnost skrytí 100 % | splněno (e2e na testované sadě) |
+| Respektování preferencí alespoň 80 % | oficiálně **64,1 %** (nesplněno); laděný hybrid **81,2 %** (experiment) |
+| Pokles mediánu času k přehledu alespoň 20 % | **splněno** (37,7 % na 4 účastnících; malý vzorek) |
+| 5–8 rozhovorů s uživateli | písemný dotazník (10) + test prototypu se 4 lidmi (ZF-33) |
 
 ## 7. Hranice prototypu a rizika
 
 Prototyp je určený k ověření konceptu a má známé hranice.
 
-- Klasifikace slovníkem nezachytí všechny tvary a souvislosti.
+- Klasifikace slovníkem nezachytí všechny tvary a souvislosti; hybrid s modelem práh 80 % v laděném běhu splnil, ale výchozí režim zůstává slovník.
 - Dělení na bloky nemusí fungovat na každém webu; obalové bloky se proto neskrývají.
 - Shrnutí může být nepřesné a automaticky se nekontroluje.
 - Pokyny ukryté v textu stránky nelze u modelu úplně vyloučit.
@@ -166,7 +174,7 @@ AI byla součástí produktu i vývoje a uvádíme ji otevřeně.
 
 | Kde | Jak |
 | --- | --- |
-| V produktu | Google Gemini pro shrnutí; volitelná klasifikace modelem je ve výchozím stavu vypnutá |
+| V produktu | Google Gemini pro shrnutí; volitelná hybridní klasifikace modelem je ve výchozím stavu vypnutá |
 | Při vývoji | AI agenti (Claude, Cursor) pomáhali s kódem, testy, měřením a dokumentací; část prompt souborů je v adresáři `prompts/` |
 | Při hodnocení | pilotní anotace navrhl Claude a potvrdila Libuše; finální sadu anotovaly dvě relace jazykového modelu |
 
@@ -175,8 +183,9 @@ AI byla součástí produktu i vývoje a uvádíme ji otevřeně.
 Technický scénář se ukázal jako proveditelný a hlavní prostor ke zlepšení je v klasifikaci.
 
 - Ověřit dělení stránky na bloky jako první se vyplatilo: ukázalo rizika dřív, než na něm stálo skrývání.
-- Slova sama nestačí: slovník potřebuje souvislosti, které nemá.
+- Slova sama nestačí: slovník potřebuje souvislosti, které nemá; hybrid s modelem recall zvedne, ale bez ladění přinese falešná skrytí.
 - Uzamčená finální sada dává poctivější obraz než pilot, na kterém se ladilo.
+- I na čtyřech lidech šlo změřit pokles času k přehledu; malý vzorek ale medián snadno posune.
 
 ## 10. Přílohy v repozitáři
 
@@ -188,6 +197,6 @@ Technický scénář se ukázal jako proveditelný a hlavní prostor ke zlepšen
 | Implementační plán a backlog | `zenfeed_implementacni_plan.md`, `docs/backlog/` |
 | Dotazník s uživateli | `docs/testing/rozhovory/zprava.md` |
 | Test s uživateli a hlas (ZF-33, ZF-34) | `docs/testing/test-uzivatelu/zaverecny-report.md` |
-| Metodika, finální sada, výsledek | `docs/testing/metodika-hodnoceni.md`, `docs/testing/finalni-sada/` |
+| Metodika, finální sada, výsledek slovníku a hybridu | `docs/testing/metodika-hodnoceni.md`, `docs/testing/finalni-sada/`, `docs/testing/finalni-sada/vysledek-gemini.md` |
 | Regrese, chyby, soukromí, latence, výsledky metrik (vysledky-zf-20.md), závěrečné vyhodnocení (zaverecne-vyhodnoceni.md) | `docs/testing/` |
 | Demo scénář | `docs/demo/scenar.md` |

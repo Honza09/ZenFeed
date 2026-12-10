@@ -4,17 +4,17 @@
 
 ZenFeed is a Chrome extension (Manifest V3) with a FastAPI backend. It divides a page into blocks, hides the blocks whose topic or tone the user chose not to read (the page text is never changed, and everything can be shown again), and writes a summary of the visible blocks that can be played in a synthetic voice. Install and use: the repository [`README.md`](../README.md).
 
-## Current state (30 Nov 2026)
+## Current state (10 Dec 2026)
 
-- **Implemented:** segmentation, the popup with preferences, classification by the local lexicon `lexicon-2` on `/v1/analyze`, reversible hiding, edge states, the summary over `/v1/summarize` (Gemini free tier, needs a key), the voice player with the synthetic-voice label, the end-to-end regression and the latency measurement.
-- **Measured:** the 24-page test set is built and annotated by two separate LLM agent sessions (ZF-19; a per-page record for the tuning part is missing). Its final part was measured once: 41 of 64 cases right (64.1 %), below the 80 % target. Final evaluation write-up: [`testing/zaverecne-vyhodnoceni.md`](testing/zaverecne-vyhodnoceni.md) (ZF-35).
-- **Not done yet:** the rest of the metrics (ZF-20: real-model latency, audio start, semantic similarity), user tests with real people (ZF-33) and the voice evaluation (ZF-34). See [`zname-omezeni.md`](zname-omezeni.md).
+- **Implemented:** segmentation, the popup with preferences, classification by the local lexicon `lexicon-2` on `/v1/analyze` (optional hybrid with Gemini off by default), reversible hiding, edge states, the summary over `/v1/summarize` (Gemini free tier, needs a key), the voice player with the synthetic-voice label, the end-to-end regression and the latency measurement.
+- **Measured:** the 24-page test set (ZF-19): official preference respect **64.1 %** (lexicon); tuned hybrid experiment **81.2 %** ([`testing/finalni-sada/vysledek-gemini.md`](testing/finalni-sada/vysledek-gemini.md)). User test ZF-33: median time −**37.7 %** (4 people). Voice ZF-34: CS n=4, EN n=1. Write-up: [`testing/zaverecne-vyhodnoceni.md`](testing/zaverecne-vyhodnoceni.md), [`testing/test-uzivatelu/zaverecny-report.md`](testing/test-uzivatelu/zaverecny-report.md).
+- **Not done yet:** remaining ZF-20 extras (real-model latency, audio start, semantic similarity); character voice / ZF-26. See [`zname-omezeni.md`](zname-omezeni.md).
 
 ## Technology Stack
 
 - **Frontend:** Chrome Extension, Manifest V3, HTML, CSS, vanilla JavaScript, no build step.
 - **Backend:** Python 3.11+, FastAPI, Pydantic.
-- **AI:** local lexicon for classification; Google Gemini (free tier) only for the summary; the browser's `speechSynthesis` for the voice ([`rozhodnuti-zf-25.md`](rozhodnuti-zf-25.md)).
+- **AI:** local lexicon for classification by default; optional hybrid Gemini classify (off); Google Gemini (free tier) for the summary; the browser's `speechSynthesis` for the voice ([`rozhodnuti-zf-25.md`](rozhodnuti-zf-25.md)).
 - **Version Control:** Git and GitHub, CI in GitHub Actions.
 
 ## Repository Structure
