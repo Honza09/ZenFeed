@@ -12,7 +12,7 @@ Souhrn všech metrik ZF-20 s porovnáním s prahy. Co šlo změřit bez klíče 
 
 | Metrika | Práh | Výsledek | Verdikt |
 |---|---|---|---|
-| Respektování preferencí, skrytí (definice B) | ≥ 80 % (závazný) | 64,1 % (41/64 případů, finální část) | **nesplněno** |
+| Respektování preferencí, skrytí (definice B) | ≥ 80 % (závazný) | 64,1 % (41/64, finální část, slovník) | **nesplněno**; doplňkově laděný hybrid 81,2 % — viz [`finalni-sada/vysledek-gemini.md`](finalni-sada/vysledek-gemini.md) |
 | Precision / recall / F1, neoprávněná a chybějící skrytí | precision ≥ 90 % (pracovní) | viz [`finalni-sada/README.md`](finalni-sada/README.md) a [`zaverecne-vyhodnoceni.md`](zaverecne-vyhodnoceni.md) | převzato ze ZF-19, znovu neměřeno (§f) |
 | Respektování preferencí ve shrnutí | ≥ 80 % | – | **neměřeno** (viz níže) |
 | Dělení na bloky napříč doménami | bez číselného prahu | 23 z 24 stránek rozdělených, 1 stránka nedostupná (403) | zjednodušeně splněno |
@@ -141,4 +141,4 @@ Počty bloků jsou z prvního měřicího běhu. U dynamických stránek se liš
 - Měřilo se v headless prohlížeči na vývojovém počítači, bez klíče a s lokálním backendem.
 - Dynamické stránky se mezi běhy mění (počty bloků, `text mismatch`). Pro závěr o kvalitě klasifikace slouží jen finální měření ZF-19.
 - Dělení na bloky je ověřené jen zjednodušeně (sekce 2), ne podle definice správně odděleného bloku z §c.
-- Pokles času k přehledu (závazný práh) je součástí ZF-33, ne ZF-20. Podle [`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md) se čas neměřil.
+- Pokles času k přehledu (závazný práh) je součástí ZF-33, ne ZF-20. Naměřeno později: **37,7 %** na 4 účastnících — viz [`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md).

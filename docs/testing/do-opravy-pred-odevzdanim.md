@@ -32,4 +32,4 @@ Backend má `--reload` — stačí obnovit `hider.html` a **Analyzovat** znovu. 
 ## Co dál neřešit tady
 
 - Znovu neměřit finální sadu ZF-19 kvůli těmto dvěma cue (metodika §f).
-- ZF-33 / ZF-34 (uživatelský test, dabing) — pořád otevřené, viz [`zaverecne-vyhodnoceni.md`](zaverecne-vyhodnoceni.md).
+- ZF-33 / ZF-34 (uživatelský test, dabing) — uzavřeno se 4 účastníky; viz [`test-uzivatelu/zaverecny-report.md`](test-uzivatelu/zaverecny-report.md) a [`zaverecne-vyhodnoceni.md`](zaverecne-vyhodnoceni.md).
